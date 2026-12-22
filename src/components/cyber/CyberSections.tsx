@@ -287,6 +287,7 @@ function ProjectTiltCard({ index }: { index: number }) {
   const tilt = useTilt<HTMLDivElement>(10, 1.02);
   const data = projects[index];
   const text = t.projects.items[index];
+  const link = data.href ?? data.repo;
 
   return (
     <motion.li
@@ -305,9 +306,9 @@ function ProjectTiltCard({ index }: { index: number }) {
             sizes="360px"
             className="object-cover object-top"
           />
-          {data.href && (
+          {link && (
             <a
-              href={data.href}
+              href={link}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${t.projects.open}: ${text.title}`}

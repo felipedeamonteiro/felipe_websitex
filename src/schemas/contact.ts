@@ -21,6 +21,8 @@ export const contactSchema = z.object({
     .trim()
     .min(10, 'A mensagem deve ter pelo menos 10 caracteres.')
     .max(5000, 'A mensagem deve ter no máximo 5000 caracteres.'),
+  /** Honeypot (see HoneypotField): must arrive empty. */
+  website: z.string().max(200).optional(),
 });
 
 export type ContactFormData = z.infer<typeof contactSchema>;

@@ -23,5 +23,7 @@ export function makeContactSchema(errors: Dictionary['contact']['errors']) {
       .trim()
       .min(10, errors.messageMin)
       .max(5000, errors.messageMax),
+    // Honeypot: passed through so the API can reject bots.
+    website: z.string().optional(),
   });
 }

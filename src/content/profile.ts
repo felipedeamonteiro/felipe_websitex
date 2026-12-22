@@ -15,10 +15,6 @@ import {
 import { TbBrandReactNative } from 'react-icons/tb';
 import AprendizImg from '@public/AprendizDigital.png';
 import BairesDevLogo from '@public/BairesDev.png';
-import CaosImg from '@public/caos_focado_test.png';
-import CodeMinerImg from '@public/code_miner.png';
-import ContaSimplesImg from '@public/conta_simples.jpeg';
-import CredereImg from '@public/credere_test.png';
 import DojoFindLogo from '@public/DojoFind.png';
 import EBMGroupLogo from '@public/EBM_Group.png';
 import FormulaImg from '@public/FormulaSAE.png';
@@ -27,8 +23,13 @@ import LetrusImg from '@public/letrus.png';
 import MeuColegioImg from '@public/MeuColegio.png';
 import NubankImg from '@public/Nubank.jpg';
 import ObjectEdgeLogo from '@public/object-edge-squarelogo.png';
+import DojoFindAppCover from '@public/projects/app.webp';
+import BackofficeCover from '@public/projects/backoffice.webp';
+import DojoFindCover from '@public/projects/dojofind.webp';
+import MiosotisCover from '@public/projects/miosotis.webp';
+import PortfolioCover from '@public/projects/portfolio.webp';
+import ZombieCover from '@public/projects/zombie.webp';
 import SiemensImg from '@public/Siemens.jpg';
-import VenturusImg from '@public/venturus_test.png';
 
 /**
  * Locale-independent profile data. All visible text lives in
@@ -40,6 +41,7 @@ export const profile = {
   lastName: 'Monteiro',
   fullName: 'Felipe de Alcântara Monteiro',
   github: 'https://github.com/felipedeamonteiro',
+  linkedin: 'https://www.linkedin.com/in/felipeamonteiro/',
   /** First professional software-development role (Letrus). */
   devCareerStart: new Date(2019, 0, 1),
 } as const;
@@ -86,35 +88,71 @@ export const currentExperienceIndex = experiences.length - 1;
 
 export interface ProjectData {
   image: StaticImageData;
+  /** Live site. */
   href?: string;
+  /** Public source code. With neither link the card shows a "private" badge. */
+  repo?: string;
   tags: string[];
 }
 
 /** Same order as dictionary.projects.items. */
 export const projects: ProjectData[] = [
   {
-    image: CaosImg,
-    href: 'https://caos-focado-frontend-test-git-master.felipedeamonteiro.vercel.app/',
-    tags: ['React', 'API', 'Forms'],
+    image: DojoFindCover,
+    href: 'https://www.dojofind.com.br',
+    tags: ['Next.js', 'Fastify', 'PostgreSQL'],
   },
   {
-    image: CredereImg,
-    href: 'https://credere-frontend-test.vercel.app/',
-    tags: ['Full-stack', 'Node', 'React'],
+    image: DojoFindAppCover,
+    tags: ['React Native', 'Expo', 'TypeScript'],
   },
   {
-    image: VenturusImg,
-    href: 'https://venturus-frontend-test-2020.vercel.app/',
-    tags: ['React', 'Dashboard', 'API'],
+    image: BackofficeCover,
+    tags: ['Next.js', 'TanStack Query', 'Recharts'],
   },
   {
-    image: CodeMinerImg,
-    tags: ['Full-stack'],
+    // No public link on purpose: its backoffice has no login yet.
+    image: MiosotisCover,
+    tags: ['Next.js', 'Prisma', 'PostgreSQL'],
   },
   {
-    image: ContaSimplesImg,
-    href: 'https://caos-focado-frontend-test-git-master.felipedeamonteiro.vercel.app/',
-    tags: ['Full-stack', 'Back-end'],
+    image: ZombieCover,
+    repo: 'https://github.com/felipedeamonteiro/The_Resident_Zombie_Fullstack',
+    tags: ['Python', 'Django', 'Next.js'],
+  },
+  {
+    image: PortfolioCover,
+    repo: 'https://github.com/felipedeamonteiro/felipe_websitex',
+    tags: ['Next.js', 'Three.js', 'i18n'],
+  },
+];
+
+export interface EarlierProjectData {
+  demo?: string;
+  repo: string;
+  tags: string[];
+}
+
+/** Hiring challenges. Same order as dictionary.projects.earlier.items. */
+export const earlierProjects: EarlierProjectData[] = [
+  {
+    demo: 'https://venturus-frontend-test-2020.vercel.app/',
+    repo: 'https://github.com/felipedeamonteiro/venturus_frontend_test_2020',
+    tags: ['React', 'TypeScript', 'REST API'],
+  },
+  {
+    // No demo: the API domain is offline, so the panel does not work.
+    repo: 'https://github.com/felipedeamonteiro/credere_backend_test',
+    tags: ['Node.js', 'PostgreSQL', 'CI/CD'],
+  },
+  {
+    repo: 'https://github.com/felipedeamonteiro/conta_simples_Backend',
+    tags: ['Node.js', 'TypeORM', 'JWT'],
+  },
+  {
+    demo: 'https://caos-focado-frontend-test.vercel.app/',
+    repo: 'https://github.com/felipedeamonteiro/caos_focado_frontend_test',
+    tags: ['React', 'TypeScript', 'Yup'],
   },
 ];
 
@@ -125,13 +163,15 @@ export interface SkillData {
 
 /** Self-assessed levels, same as the original About section. */
 export const skills: SkillData[] = [
+  { name: 'React.js', level: 95 },
   { name: 'CSS', level: 95 },
   { name: 'HTML', level: 95 },
-  { name: 'JavaScript', level: 85 },
-  { name: 'React', level: 85 },
-  { name: 'React Native', level: 75 },
-  { name: 'Node.js', level: 70 },
-  { name: 'Python', level: 60 },
+  { name: 'Node.js', level: 90 },
+  { name: 'Next.js', level: 90 },
+  { name: 'React-Native', level: 90 },
+  { name: 'AI', level: 90 },
+  { name: 'JavaScript', level: 95 },
+  { name: 'Python', level: 75 },
 ];
 
 export interface ToolData {

@@ -6,7 +6,7 @@ import {
   FiCpu,
   FiLayers,
 } from 'react-icons/fi';
-import FotoFelipe from '@public/Foto_felipe2.png';
+import FotoFelipe from '@public/Foto_Felipe_Terno.png';
 import NightSky from '@public/blue_night_sky.jpg';
 import { getStats, profile, skills } from '../../content/profile';
 import useT from '../../i18n/useT';
@@ -153,12 +153,12 @@ export default function GlassHero() {
             </div>
           </div>
 
-          <div className="glass hud-corners absolute -right-2 -bottom-16 w-60 rounded-lg p-4 font-mono text-xs [--hud-color:var(--g-accent-3)] sm:-right-10 sm:w-64">
+          <div className="glass hud-corners absolute -right-10 -bottom-32 w-60 rounded-lg p-4 font-mono text-xs [--hud-color:var(--g-accent-3)] sm:-right-10 sm:w-64">
             <p className="mb-3 tracking-[0.2em] text-[var(--g-accent-3)] uppercase">
               {t.hero.skillsPanel}
             </p>
             <ul className="space-y-2">
-              {skills.slice(0, 5).map((skill) => (
+              {skills.slice(0, 9).map((skill) => (
                 <li key={skill.name} className="flex items-center gap-2">
                   <span className="w-28 shrink-0 truncate text-[var(--g-text)]">
                     &gt; {skill.name}

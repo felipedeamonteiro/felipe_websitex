@@ -70,7 +70,7 @@ Every route also exists under `/en`, `/es`, `/ja` (see i18n).
 4. `WorkstationSection` (`src/components/home/`) — 3D desktop PC on an always-dark stage + the tools grid (replaces the separate Tools section on `/`)
 5. `ParallaxScene` (`headingLevel="h2" blend id="city"`) wrapped in `<div className="glass-theme dark">` — the neon city is a night scene in both themes and bridges into the career timeline
 6. `ExperienceSection` — timeline, most recent first, "current" badge
-7. `ProjectsSection` — flip cards
+7. `ProjectsSection` — 6 featured flip cards + `EarlierProjects` (compact list of hiring challenges)
 8. `ProcessSection` — 5 numbered steps
 9. `ContactSection globe={webgl}` — info + 3D planet in a dashed orbit + form
 10. `GlassFooter credits` — includes the CC BY model credits
@@ -104,6 +104,7 @@ src/
   hooks/useDeviceScreenSize.tsx  legacy, currently unused
 public/
   models/desktop_pc.glb, planet.glb, LICENSES.txt   (CC BY 4.0, meshopt + webp compressed)
+  projects/*.webp                                   covers of the featured project cards
   tech/*.png                                        textures for the /cyber tech balls
   *.png|jpg                                         photos, company logos, project screenshots
 ```
@@ -122,12 +123,23 @@ public/
   logo isn't clipped by the circular frame (DojoFind, BairesDev, EBM);
   `logoBg` sets the circle colour (EBM uses near-black). All three timelines
   (`/original`, glass, cyber) honour both.
+- `profile.linkedin` and `profile.github` are the social links: contact section,
+  glass footer and `SideRail` (`/` and `/glass`).
 - `getStats()` derives the hero stats (years since `profile.devCareerStart`,
   distinct `work` companies, project and tool counts). Never hard-code stats.
 - **Real data only**: no invented numbers, testimonials or clients.
 - pt-BR experience descriptions are the owner's own wording; keep them.
-- Project cards: `items[i].description` (short, glass/cyber) and
-  `items[i].details` (long, original page's Card3D back).
+- Project cards: `items[i].description` (short, cyber) and
+  `items[i].details` (long, back of the glass and original flip cards).
+- `projects` = the 6 featured projects; `earlierProjects[i]` <->
+  `dictionary.projects.earlier.items[i]` = hiring challenges, shown only by
+  `ProjectsSection` (`/` and `/glass`). `getStats()` counts `projects` only.
+- Project links: `href` (live site) wins over `repo` (public code). With
+  neither, the card shows a "private" badge. Never link a private repo.
+  **Miosótis has no link on purpose**: its backoffice has no login yet.
+  **Credere has no demo link**: its API domain no longer resolves.
+- Card covers are `public/projects/*.webp` (1120x700). The backoffice cover
+  uses fictional data: never publish a screenshot with real user data.
 
 ## i18n
 
@@ -224,6 +236,15 @@ styles are untouched.
 - Props: `headingLevel` (`h1` on /parallax, `h2` on `/` because the hero owns
   the h1), `blend` (CSS mask on the tall section fades entry/exit edges into
   whatever is behind; the pinned middle stays opaque), `id`.
+- `NeonTowers` renders **two SVGs**, each pinned to its screen edge and sized by
+  the layer height (`h-[min(62svh,7.5rem+30vw)]`), so the kanji and CODE signs
+  are never cropped. Don't merge them back into one full-width
+  `preserveAspectRatio="slice"` SVG: that cut the signs on wide/short windows
+  and pushed them off-screen on tablets and phones.
+- The title size is capped by viewport height (`9svh`) so the mid skyline
+  doesn't cover the subtitle. Kicker and subtitle sit on the bright moon: keep
+  the dark kicker background and the subtitle's text shadow.
+  Landscape phones (`max-height:500px`) use tighter title spacing and sizes.
 - The city art is generated SVG (`cityShapes.tsx`, seeded `mulberry32`), so
   it is deterministic between server and client renders.
 
@@ -262,6 +283,18 @@ styles are untouched.
 - `clsx` doesn't merge Tailwind conflicts: use `!` (e.g. `bg-[...]!`) to override.
 - `next dev` writes the managed block at the bottom of this file. Leave it.
 - Keep `.env.local` out of git (Gmail app password for Nodemailer).
+- `/api/contact` protection, in order: same-origin check (403), 5 attempts per IP
+  per 10 min (429), zod, `website` honeypot (400), 30 emails per hour in total
+  (429), SMTP timeouts, 32kb body cap. Limits are in memory per instance
+  (`src/utils/rateLimit.ts`); the shared limit is a Vercel Firewall rule (see
+  README). To test with curl, send an `Origin` header matching the host. Both
+  forms must render `HoneypotField` and handle 429 with `t.contact.tooMany`.
+- Security headers live in `next.config.mjs`. The CSP only sets
+  `frame-ancestors`; a script CSP would need to allow the inline theme script.
+- Contact API status codes: **503** = `USER_MAIL` / `MAIL_PASSWORD` /
+  `DESTINATION_MAIL` missing (set them in Vercel too, then redeploy);
+  **502** = Gmail refused the login or send. `MAIL_PASSWORD` must be a 16-letter
+  Google app password; the normal account password is rejected (535).
 - Don't commit unless the owner asks.
 
 ## Change log (high level)
@@ -278,6 +311,12 @@ styles are untouched.
   production deps audit clean. Remaining advisories are dev-only lint tooling
   via `picomatch` <=4.0.7 (no fixed release yet). Fixed the language-menu
   hydration mismatch on hash URLs.
+- Parallax: neon signs no longer cropped at any viewport size; subtitle and
+  kicker readable over the moon.
+- Projects: old hiring challenges replaced by 6 featured projects; the
+  challenges moved to a compact "earlier work" list.
+- LinkedIn link added next to GitHub.
+- Contact API hardened against spam and floods; security headers added.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

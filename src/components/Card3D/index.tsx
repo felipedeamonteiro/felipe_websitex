@@ -60,7 +60,7 @@ export default function Card3D({
               </a>
             ) : (
               <p className="mt-5 text-sm font-bold text-cyan-100">
-                {t.original.projectInProgress}
+                {t.projects.private}
               </p>
             )}
           </div>

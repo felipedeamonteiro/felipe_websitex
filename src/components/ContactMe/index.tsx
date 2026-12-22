@@ -7,6 +7,7 @@ import type { ContactFormData } from '../../schemas/contact';
 import Button from '../Buttons/Button';
 import ButtonNeon3 from '../Buttons/ButtonNeon3';
 import Input from '../Input';
+import HoneypotField from '../shared/HoneypotField';
 import TextArea from '../TextArea';
 
 interface Feedback {
@@ -28,7 +29,13 @@ export default function ContactMe() {
     formState: { errors, isSubmitting },
   } = useForm<ContactFormData>({
     resolver: zodResolver(schema),
-    defaultValues: { name: '', email: '', subject: '', message: '' },
+    defaultValues: {
+      name: '',
+      email: '',
+      subject: '',
+      message: '',
+      website: '',
+    },
   });
 
   const handleFormSubmit = async (data: ContactFormData): Promise<void> => {
@@ -40,6 +47,10 @@ export default function ContactMe() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
       });
+      if (response.status === 429) {
+        setFeedback({ type: 'error', message: t.contact.tooMany });
+        return;
+      }
       // The API answers in Portuguese, so the UI uses the localized messages.
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
@@ -67,7 +78,7 @@ export default function ContactMe() {
         <form
           noValidate
           onSubmit={handleSubmit(handleFormSubmit)}
-          className="mt-12 space-y-5"
+          className="relative mt-12 space-y-5"
         >
           <Input
             label={t.contact.fields.name}
@@ -92,6 +103,7 @@ export default function ContactMe() {
             error={errors.message}
             {...register('message')}
           />
+          <HoneypotField registration={register('website')} />
           <div className="pt-2 dark:hidden">
             <Button type="submit" disabled={isSubmitting}>
               {isSubmitting ? t.contact.sending : t.original.send}

@@ -11,6 +11,7 @@ import { makeContactSchema } from '../../i18n/contactSchema';
 import useT from '../../i18n/useT';
 import type { ContactFormData } from '../../schemas/contact';
 import ButtonNeon3 from '../Buttons/ButtonNeon3';
+import HoneypotField from './HoneypotField';
 
 interface Feedback {
   type: 'success' | 'error';
@@ -95,7 +96,13 @@ export default function ContactForm({ className }: { className?: string }) {
     formState: { errors, isSubmitting },
   } = useForm<ContactFormData>({
     resolver: zodResolver(schema),
-    defaultValues: { name: '', email: '', subject: '', message: '' },
+    defaultValues: {
+      name: '',
+      email: '',
+      subject: '',
+      message: '',
+      website: '',
+    },
   });
 
   const onSubmit = async (data: ContactFormData): Promise<void> => {
@@ -106,6 +113,10 @@ export default function ContactForm({ className }: { className?: string }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
       });
+      if (response.status === 429) {
+        setFeedback({ type: 'error', message: t.contact.tooMany });
+        return;
+      }
       if (!response.ok) throw new Error(t.contact.error);
       setFeedback({ type: 'success', message: t.contact.success });
       reset();
@@ -121,7 +132,7 @@ export default function ContactForm({ className }: { className?: string }) {
       noValidate
       aria-label={t.contact.formLabel}
       onSubmit={handleSubmit(onSubmit)}
-      className={clsx('grid gap-4 sm:grid-cols-2', className)}
+      className={clsx('relative grid gap-4 sm:grid-cols-2', className)}
     >
       <Field
         label={t.contact.fields.name}
@@ -149,6 +160,7 @@ export default function ContactForm({ className }: { className?: string }) {
         multiline
         className="sm:col-span-2"
       />
+      <HoneypotField registration={register('website')} />
       <div className="sm:col-span-2">
         <div className="dark:hidden">
           <button

@@ -27,10 +27,8 @@ export default function Projects() {
                 key={text.title}
                 imgSrc={project.image}
                 imgAlt={text.alt}
-                projectHref={project.href}
-                backCardTitle={t.original.projectTestTitle
-                  .replace('{role}', text.role)
-                  .replace('{title}', text.title)}
+                projectHref={project.href ?? project.repo}
+                backCardTitle={text.title}
                 backCardDescription={text.details}
               />
             );

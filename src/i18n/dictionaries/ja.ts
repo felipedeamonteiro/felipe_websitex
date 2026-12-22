@@ -178,52 +178,97 @@ const ja = {
   projects: {
     label: 'プロジェクト',
     title: '注目のプロジェクト',
-    subtitle: '採用選考での技術課題',
+    subtitle: 'データベースから画面まで、Web とモバイルで作り上げたプロダクト',
     items: [
       {
-        title: 'Caos Focado',
-        role: 'フロントエンド開発',
+        title: 'DojoFind Web + API',
+        role: 'CEO/CTO · フルスタック',
         description:
-          'クリニック一覧と新規登録フォームを、レイアウトに沿って実装。Correios の API 連携と並び替え機能も実装しました。',
-        alt: 'Caos Focado 課題の画面',
+          '武道の実践者、道場、医療・健康の専門家、ショップをつなぐ、公開中のプラットフォームです。',
+        alt: 'DojoFind のトップページ',
         details:
-          '事前に提供されたクリニックの一覧と、新しいクリニックを追加するフォームを構築する課題です。レイアウトの再現、Correios の API 連携、並び替え機能の実装が含まれていました。',
+          'SNS、地図での道場検索、有料申し込み対応のイベント、保護された決済のマーケットプレイス、道場管理を一つにまとめたプロダクトです。フロントエンドは Next.js、API は Fastify と PostgreSQL。WebSocket によるリアルタイムメッセージ、4 言語対応、千を超える自動テストファイルを備えています。',
       },
       {
-        title: 'Credere',
-        role: 'バックエンド開発',
+        title: 'DojoFind App',
+        role: 'CEO/CTO · モバイル',
         description:
-          'バックエンドを Digital Ocean、フロントエンドを Vercel に置いたフルスタックプロジェクト。2D 平面を移動する探査機を制御するアプリです。',
-        alt: 'Credere 課題の画面',
+          'Web 版と同じ API を使う、iOS・Android 向けの DojoFind アプリです。',
+        alt: 'DojoFind アプリの 3 画面：マーケットプレイス、道場の地図、ダッシュボード',
         details:
-          'バックエンドを Digital Ocean、フロントエンドを Vercel にホストしたフルスタックプロジェクト。2D 平面を移動する探査機を制御するアプリです。',
+          'React Native と Expo で開発。道場の地図、フィード、マーケットプレイス、イベント、QR コードでのチェックイン、プッシュ通知に対応しています。Web と API を共有し、4 言語対応で、数百の自動テストファイルがあります。',
       },
       {
-        title: 'Venturus',
-        role: 'フロントエンド開発',
+        title: 'DojoFind Backoffice',
+        role: 'CEO/CTO · フルスタック',
         description:
-          'Cartola FC に着想を得た、外部 API でサッカーチームを編成するダッシュボード。これまでで最も難しいレイアウトの一つでした。',
-        alt: 'Venturus 課題の画面',
+          'ユーザー、決済、イベント、サポートなど、DojoFind の運営を支える管理画面です。',
+        alt: 'デモデータを表示した DojoFind の管理画面',
         details:
-          'Cartola FC に着想を得た、外部 API を使ってオリジナルのサッカーチームを作るダッシュボード。複雑なレイアウトのため、これまでで最も難しい仕事の一つになりました。',
+          '指標、サブスクリプション、クーポン、返金、支払い、紛争、通報、問い合わせを一つの画面で管理します。権限レベル、操作ログ、安全なトークン更新によるセッションを実装。Next.js、TanStack Query、Recharts で開発しました。画像は架空のデータです。',
       },
       {
-        title: 'Code Miner',
-        role: 'フルスタック開発',
-        description: '現在開発中です。',
-        alt: 'Code Miner 課題の画面',
-        details: '現在開発中です。',
+        title: 'Miosótis ABC',
+        role: 'フルスタック',
+        description:
+          'フリーメイソンのロッジ向けの公式サイト兼管理プラットフォーム。コードに触れずに内容を編集できます。',
+        alt: 'Miosótis ABC デモサイトのトップページ',
+        details:
+          'カレンダー、ニュース、図書館、音楽コレクションを備えた公開サイトに、独自の CMS と、複式簿記の台帳、銀行照合、PDF・CSV・XLSX レポートに対応した会計機能を組み合わせました。現在は架空のデータを使ったデモ版で、数百のテストファイルがあります。',
       },
       {
-        title: 'Conta Simples',
-        role: 'フルスタック開発',
-        description: 'バックエンドは完成、フロントエンドは開発中です。',
-        alt: 'Conta Simples 課題の画面',
-        details: 'バックエンドは完成、フロントエンドは開発中です。',
+        title: 'The Resident Zombie',
+        role: 'フルスタック',
+        description:
+          '生存者ネットワークが物資を交換し、感染を追跡するための Python API とサイバーパンク風ダッシュボードです。',
+        alt: '生存者の指標を表示した The Resident Zombie のダッシュボード',
+        details:
+          'コードを公開しているフルスタック課題です。Django REST の API がポイントで交換を検証し、すべて成立するか何も変わらないかのアトミックな処理で実行します。Next.js の画面にはフィルターとレポートを用意。Docker で動作し、サンプルデータと 66 件の自動テストが付属します。',
+      },
+      {
+        title: 'このポートフォリオ',
+        role: 'フロントエンド · デザイン',
+        description:
+          '今ご覧のサイトです。リアルタイム 3D、パララックス、4 言語対応で、コードも公開しています。',
+        alt: 'このポートフォリオのトップページ',
+        details:
+          '画面に近づいたときだけ読み込まれる Three.js の 3D シーン、SVG で生成したネオンシティ、ライト・ダークテーマ、クライアントとサーバーの両方で検証する問い合わせフォームを Next.js で実装。動きを減らす設定を尊重し、キーボードでも操作できます。',
       },
     ],
+    earlier: {
+      title: '過去の制作',
+      subtitle: '採用選考で取り組んだ課題です。私の開発の土台が表れています。',
+      items: [
+        {
+          title: 'Venturus · チーム編成',
+          role: 'フロントエンド',
+          description:
+            '選手をフィールドにドラッグしてサッカーチームを編成。10 種類のフォーメーションと、実データの API による検索に対応し、平均年齢でチームを比較できます。',
+        },
+        {
+          title: 'Credere · 火星探査機',
+          role: 'フルスタック',
+          description:
+            '5×5 のマス目で探査機を操縦する API。コマンドを解釈し、範囲外への移動を防ぎ、操縦者ごとの位置を保存します。ユニットテストと GitHub Actions による継続的デプロイ付き。',
+        },
+        {
+          title: 'Conta Simples · 銀行 API',
+          role: 'バックエンド',
+          description:
+            '法人口座の API。JWT ログイン、残高、カード、残高と限度額を守るデビット・クレジット取引に対応。ドメインごとに構成し、依存性注入を採用しています。',
+        },
+        {
+          title: 'Caos Focado · クリニック',
+          role: 'フロントエンド',
+          description:
+            '並び替えできるクリニック一覧と、郵便番号から住所を自動入力する登録フォーム。入力マスクと入力チェックも備えています。',
+        },
+      ],
+    },
     open: 'プロジェクトを開く',
-    inProgress: '開発中',
+    code: 'コードを見る',
+    demo: 'デモを見る',
+    private: '非公開',
     details: '詳細',
     back: '戻る',
     detailsOf: '詳細を見る：',
@@ -271,6 +316,7 @@ const ja = {
     subtitle: 'お気軽にメッセージをお送りください。',
     locationLabel: '所在地',
     locationValue: 'ブラジル',
+    linkedinLabel: 'LinkedIn',
     githubLabel: 'GitHub',
     globeCaption: 'ブラジルから世界へ',
     formLabel: 'お問い合わせフォーム',
@@ -284,6 +330,8 @@ const ja = {
     sending: '送信中...',
     success: 'メッセージを送信しました！',
     error: 'メッセージを送信できませんでした。もう一度お試しください。',
+    tooMany:
+      '短時間に送信された回数が多すぎます。しばらくしてからもう一度お試しください。',
     errors: {
       nameMin: 'お名前を入力してください。',
       nameMax: 'お名前は100文字以内で入力してください。',
@@ -314,9 +362,8 @@ const ja = {
     experienceTitle: '職務経歴',
     experienceSubtitle: 'キャリアの歩み',
     projectsTitle: 'プロジェクト',
-    projectsSubtitle: '企業の採用選考で取り組んだ技術課題',
-    projectTestTitle: '{title} – {role}の採用課題',
-    projectInProgress: '開発中のプロジェクト',
+    projectsSubtitle:
+      'データベースから画面まで、Web とモバイルで作り上げたプロダクト',
     aboutTitle: '自己紹介',
     photoAlt: 'Felipe の写真',
     whoAmI: '私について',

@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { FiArrowUp, FiGithub, FiMapPin } from 'react-icons/fi';
+import { FiArrowUp, FiGithub, FiLinkedin, FiMapPin } from 'react-icons/fi';
 import { profile } from '../../content/profile';
 import useT from '../../i18n/useT';
 import useOnceInView from '../../utils/useOnceInView';
@@ -86,6 +86,26 @@ export function ContactSection({ globe = false }: ContactSectionProps) {
             </div>
             <div className="flex items-center gap-4">
               <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--g-border)] text-xl text-[var(--g-accent-2)]">
+                <FiLinkedin aria-hidden="true" />
+              </span>
+              <div>
+                <dt className="font-mono text-[0.7rem] tracking-[0.18em] text-[var(--g-accent-2)] uppercase">
+                  {t.contact.linkedinLabel}
+                </dt>
+                <dd>
+                  <a
+                    href={profile.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline decoration-[var(--g-accent-2)]/50 underline-offset-4 transition hover:text-[var(--g-accent-2)]"
+                  >
+                    {profile.linkedin.replace(/^https:\/\/www\.|\/$/g, '')}
+                  </a>
+                </dd>
+              </div>
+            </div>
+            <div className="flex items-center gap-4">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--g-border)] text-xl text-[var(--g-accent-2)]">
                 <FiGithub aria-hidden="true" />
               </span>
               <div>
@@ -148,6 +168,15 @@ export function GlassFooter({ credits = false }: GlassFooterProps) {
           </ul>
         </nav>
         <div className="flex items-center gap-3">
+          <a
+            href={profile.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--g-border)] transition hover:border-[var(--g-accent-2)] hover:text-[var(--g-accent-2)]"
+          >
+            <FiLinkedin aria-hidden="true" />
+          </a>
           <a
             href={profile.github}
             target="_blank"

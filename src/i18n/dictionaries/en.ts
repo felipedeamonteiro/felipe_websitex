@@ -179,52 +179,98 @@ const en = {
   projects: {
     label: 'Projects',
     title: 'Featured projects',
-    subtitle: 'Technical challenges from hiring processes',
+    subtitle:
+      'Complete products, from database to interface, on web and mobile',
     items: [
       {
-        title: 'Caos Focado',
-        role: 'Front-end Dev',
+        title: 'DojoFind Web + API',
+        role: 'CEO/CTO · Full-Stack',
         description:
-          'Clinic listing and a form to register new ones, following the layout, integrating the Correios API and implementing sorting.',
-        alt: 'Screenshot of the Caos Focado challenge',
+          'A live platform connecting martial arts practitioners, gyms, health professionals and stores.',
+        alt: 'DojoFind home page',
         details:
-          'The project consists of building a listing of previously provided clinics and a form to add new ones. The task included following the layout, integrating the Correios API and implementing sorting.',
+          'Social network, gym search on a map, events with paid registration, a marketplace with protected payments and gym management in one product. Next.js front end and a Fastify API on PostgreSQL, real-time messaging over WebSocket, 4 languages and more than a thousand automated test files.',
       },
       {
-        title: 'Credere',
-        role: 'Back-end Dev',
+        title: 'DojoFind App',
+        role: 'CEO/CTO · Mobile',
         description:
-          'Full-stack project with the back end on Digital Ocean and the front end on Vercel. The app controls a probe moving on a 2D plane.',
-        alt: 'Screenshot of the Credere challenge',
+          'DojoFind in your pocket: an iOS and Android app on the same API as the web version.',
+        alt: 'Three DojoFind app screens: marketplace, gym map and dashboard',
         details:
-          'Full-stack project with the back end hosted on Digital Ocean and the front end on Vercel. The app controls a probe that moves on a 2D plane.',
+          'React Native and Expo app with a gym map, social feed, marketplace, events, QR code check-in and push notifications. It shares its API with the web, speaks 4 languages and has hundreds of automated test files.',
       },
       {
-        title: 'Venturus',
-        role: 'Front-end Dev',
+        title: 'DojoFind Backoffice',
+        role: 'CEO/CTO · Full-Stack',
         description:
-          'Dashboard inspired by Cartola FC for building soccer teams using an external API. One of the most challenging layouts I have built.',
-        alt: 'Screenshot of the Venturus challenge',
+          "The admin panel that runs DojoFind's operation: users, payments, events and support.",
+        alt: 'DojoFind admin panel with demo data',
         details:
-          'Dashboard inspired by Cartola FC for creating custom soccer teams using an external API. The complex layout made this one of the most challenging projects I have built.',
+          'Brings metrics, subscriptions, coupons, refunds, payouts, disputes, reports and support tickets into one panel. It has access levels, an activity log and sessions with secure token rotation. Built with Next.js, TanStack Query and Recharts. The image uses fictional data.',
       },
       {
-        title: 'Code Miner',
-        role: 'Full-Stack Dev',
-        description: 'Still under construction.',
-        alt: 'Screenshot of the Code Miner challenge',
-        details: 'Still under construction.',
+        title: 'Miosótis ABC',
+        role: 'Full-Stack',
+        description:
+          'Website and management platform for a Masonic lodge, with content editable without touching code.',
+        alt: 'Home page of the Miosótis ABC demo site',
+        details:
+          'Public site with calendar, news, library and music collection, plus a custom CMS and a treasury with a double-entry ledger, bank reconciliation and reports in PDF, CSV and XLSX. Currently a demo version, with fictional data and hundreds of test files.',
       },
       {
-        title: 'Conta Simples',
-        role: 'Full-Stack Dev',
-        description: 'Back end done, front end still under construction.',
-        alt: 'Screenshot of the Conta Simples challenge',
-        details: 'Back end done, with the front end still under construction.',
+        title: 'The Resident Zombie',
+        role: 'Full-Stack',
+        description:
+          'Python API and cyberpunk dashboard for a survivor network to trade resources and track infections.',
+        alt: 'The Resident Zombie dashboard with survivor metrics',
+        details:
+          'Open-source full-stack challenge. The Django REST API checks trades by points and runs them atomically: either everything happens or nothing changes. The Next.js front end adds filters and reports. It runs on Docker, ships with sample data and has 66 automated tests.',
+      },
+      {
+        title: 'This portfolio',
+        role: 'Front-end · Design',
+        description:
+          'The site you are looking at: real-time 3D, parallax and 4 languages, with open code.',
+        alt: 'Home page of this portfolio',
+        details:
+          'Next.js with Three.js scenes that load only as they come near the screen, a neon city generated in SVG, light and dark themes and a contact form validated on client and server. It respects reduced-motion preferences and works from the keyboard.',
       },
     ],
+    earlier: {
+      title: 'Earlier work',
+      subtitle: 'Hiring challenges that show the foundations of my work.',
+      items: [
+        {
+          title: 'Venturus · Squad manager',
+          role: 'Front-end',
+          description:
+            'Build a soccer team by dragging players onto the field, with 10 formations and search in a real football data API. The dashboard compares teams by average age.',
+        },
+        {
+          title: 'Credere · Mars probe',
+          role: 'Full-Stack',
+          description:
+            "API that drives a probe on a 5×5 grid: it reads the commands, blocks moves off the terrain and stores each pilot's position. With unit tests and continuous deployment through GitHub Actions.",
+        },
+        {
+          title: 'Conta Simples · Banking API',
+          role: 'Back-end',
+          description:
+            'Business account API with JWT login, balance, cards, and debit and credit transactions that respect balance and limit. Organised by domain, with dependency injection.',
+        },
+        {
+          title: 'Caos Focado · Clinics',
+          role: 'Front-end',
+          description:
+            'Clinic list with sorting and a sign-up form that fills in the address from the postal code, with input masks and validation.',
+        },
+      ],
+    },
     open: 'Open project',
-    inProgress: 'In progress',
+    code: 'View code',
+    demo: 'View demo',
+    private: 'Private',
     details: 'Details',
     back: 'Back',
     detailsOf: 'View details of',
@@ -272,6 +318,7 @@ const en = {
     subtitle: "Leave a message and let's have a chat.",
     locationLabel: 'Location',
     locationValue: 'Brazil',
+    linkedinLabel: 'LinkedIn',
     githubLabel: 'GitHub',
     globeCaption: 'From Brazil to the world',
     formLabel: 'Contact form',
@@ -285,6 +332,7 @@ const en = {
     sending: 'Sending...',
     success: 'Message sent successfully!',
     error: 'Could not send your message. Please try again.',
+    tooMany: 'Too many messages in a short time. Please try again later.',
     errors: {
       nameMin: 'Please enter your name.',
       nameMax: 'Name must be at most 100 characters.',
@@ -315,9 +363,8 @@ const en = {
     experienceTitle: 'Professional Experience',
     experienceSubtitle: 'Milestones of my career',
     projectsTitle: 'Projects',
-    projectsSubtitle: 'Technical tests from company hiring processes',
-    projectTestTitle: '{role} test - {title}',
-    projectInProgress: 'Project under construction',
+    projectsSubtitle:
+      'Complete products, from database to interface, on web and mobile',
     aboutTitle: 'About me',
     photoAlt: 'Photo of Felipe',
     whoAmI: 'Who am I?',

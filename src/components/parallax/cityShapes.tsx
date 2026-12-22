@@ -160,144 +160,156 @@ export function StarField({ className }: { className?: string }) {
   );
 }
 
-/** Foreground towers with glowing neon signs. */
-export function NeonTowers({
-  signA,
-  signB,
-  className,
-}: {
-  signA: string;
-  signB: string;
-  className?: string;
-}) {
-  const H = 900;
+function TowerDefs({ id }: { id: string }) {
   return (
-    <svg
-      viewBox={`0 0 ${VIEW_W} ${H}`}
-      preserveAspectRatio="xMidYMax slice"
-      className={className}
-      aria-hidden="true"
-    >
-      <defs>
-        <filter id="neon-blur" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="6" result="b" />
-          <feMerge>
-            <feMergeNode in="b" />
-            <feMergeNode in="b" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-        <linearGradient id="tower" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0" stopColor="#140b33" />
-          <stop offset="1" stopColor="#05030f" />
-        </linearGradient>
-      </defs>
+    <defs>
+      <filter id={`${id}-glow`} x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="6" result="b" />
+        <feMerge>
+          <feMergeNode in="b" />
+          <feMergeNode in="b" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+      <linearGradient id={`${id}-fill`} x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0" stopColor="#140b33" />
+        <stop offset="1" stopColor="#05030f" />
+      </linearGradient>
+    </defs>
+  );
+}
 
+const TOWER_BOTTOM = 900;
+
+/**
+ * Foreground towers with glowing neon signs. Each side is its own SVG pinned to
+ * its screen edge and scaled as a whole, so the signs are never cropped. The
+ * towers bleed past the viewBox (overflow-visible) to cover pointer parallax.
+ */
+export function NeonTowers({ signA, signB }: { signA: string; signB: string }) {
+  return (
+    <>
       {/* Left tower with vertical kanji sign */}
-      <rect
-        x={40}
-        y={180}
-        width={260}
-        height={H - 180}
-        fill="url(#tower)"
-        stroke="#2a1a5c"
-      />
-      <rect
-        x={300}
-        y={330}
-        width={150}
-        height={H - 330}
-        fill="url(#tower)"
-        stroke="#2a1a5c"
-      />
-      <g filter="url(#neon-blur)">
+      <svg
+        viewBox="110 120 342 540"
+        className="absolute bottom-0 left-0 h-full w-auto overflow-visible"
+        aria-hidden="true"
+      >
+        <TowerDefs id="tower-left" />
         <rect
-          x={230}
-          y={240}
-          width={54}
-          height={signA.length * 64 + 20}
-          rx={6}
-          fill="none"
-          stroke="#a855f7"
-          strokeWidth={3}
+          x={-60}
+          y={180}
+          width={360}
+          height={TOWER_BOTTOM - 180}
+          fill="url(#tower-left-fill)"
+          stroke="#2a1a5c"
         />
-        {Array.from(signA).map((char, index) => (
-          <text
-            key={`${char}-${index}`}
-            x={257}
-            y={300 + index * 64}
-            textAnchor="middle"
-            fontSize={46}
-            fontWeight={700}
-            fill="#d8b4fe"
-            fontFamily="var(--font-noto-jp), sans-serif"
-          >
-            {char}
-          </text>
-        ))}
-      </g>
-
-      {/* Right tower with horizontal CODE sign */}
-      <rect
-        x={1180}
-        y={140}
-        width={300}
-        height={H - 140}
-        fill="url(#tower)"
-        stroke="#2a1a5c"
-      />
-      <rect
-        x={1060}
-        y={380}
-        width={130}
-        height={H - 380}
-        fill="url(#tower)"
-        stroke="#2a1a5c"
-      />
-      <g filter="url(#neon-blur)">
         <rect
-          x={1205}
-          y={210}
-          width={250}
-          height={84}
-          rx={8}
-          fill="none"
-          stroke="#22d3ee"
-          strokeWidth={3}
+          x={300}
+          y={330}
+          width={150}
+          height={TOWER_BOTTOM - 330}
+          fill="url(#tower-left-fill)"
+          stroke="#2a1a5c"
         />
-        <text
-          x={1330}
-          y={268}
-          textAnchor="middle"
-          fontSize={52}
-          fontWeight={800}
-          letterSpacing={10}
-          fill="#7cf0ff"
-          fontFamily="var(--font-orbitron), sans-serif"
-        >
-          {signB}
-        </text>
-      </g>
-
-      {/* Lit window strips */}
-      {Array.from({ length: 14 }, (_, row) => (
-        <g key={row} opacity={0.85}>
+        <g filter="url(#tower-left-glow)">
           <rect
+            x={230}
+            y={240}
+            width={54}
+            height={signA.length * 64 + 20}
+            rx={6}
+            fill="none"
+            stroke="#a855f7"
+            strokeWidth={3}
+          />
+          {Array.from(signA).map((char, index) => (
+            <text
+              key={`${char}-${index}`}
+              x={257}
+              y={300 + index * 64}
+              textAnchor="middle"
+              fontSize={46}
+              fontWeight={700}
+              fill="#d8b4fe"
+              fontFamily="var(--font-noto-jp), sans-serif"
+            >
+              {char}
+            </text>
+          ))}
+        </g>
+        {Array.from({ length: 14 }, (_, row) => (
+          <rect
+            key={row}
             x={70}
             y={420 + row * 32}
             width={120}
             height={4}
+            opacity={0.85}
             fill={row % 3 ? '#3b2a7a' : '#22d3ee'}
           />
+        ))}
+      </svg>
+
+      {/* Right tower with horizontal CODE sign */}
+      <svg
+        viewBox="1060 120 450 540"
+        className="absolute right-0 bottom-0 h-full w-auto overflow-visible"
+        aria-hidden="true"
+      >
+        <TowerDefs id="tower-right" />
+        <rect
+          x={1180}
+          y={140}
+          width={440}
+          height={TOWER_BOTTOM - 140}
+          fill="url(#tower-right-fill)"
+          stroke="#2a1a5c"
+        />
+        <rect
+          x={1060}
+          y={380}
+          width={130}
+          height={TOWER_BOTTOM - 380}
+          fill="url(#tower-right-fill)"
+          stroke="#2a1a5c"
+        />
+        <g filter="url(#tower-right-glow)">
           <rect
+            x={1205}
+            y={210}
+            width={250}
+            height={84}
+            rx={8}
+            fill="none"
+            stroke="#22d3ee"
+            strokeWidth={3}
+          />
+          <text
+            x={1335}
+            y={270}
+            textAnchor="middle"
+            fontSize={52}
+            fontWeight={800}
+            letterSpacing={10}
+            fill="#7cf0ff"
+            fontFamily="var(--font-orbitron), sans-serif"
+          >
+            {signB}
+          </text>
+        </g>
+        {Array.from({ length: 14 }, (_, row) => (
+          <rect
+            key={row}
             x={1210}
             y={340 + row * 34}
             width={180}
             height={4}
+            opacity={0.85}
             fill={row % 4 ? '#3b2a7a' : '#a855f7'}
           />
-        </g>
-      ))}
-    </svg>
+        ))}
+      </svg>
+    </>
   );
 }

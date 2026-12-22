@@ -1,8 +1,18 @@
 import clsx from 'clsx';
 import Image from 'next/image';
 import { useState } from 'react';
-import { FiArrowUpRight, FiInfo, FiRotateCcw } from 'react-icons/fi';
-import { projects, type ProjectData } from '../../content/profile';
+import {
+  FiArrowUpRight,
+  FiGithub,
+  FiInfo,
+  FiLock,
+  FiRotateCcw,
+} from 'react-icons/fi';
+import {
+  earlierProjects,
+  projects,
+  type ProjectData,
+} from '../../content/profile';
 import type { Dictionary } from '../../i18n/dictionaries/pt-BR';
 import useT from '../../i18n/useT';
 import SectionHeading from '../shared/SectionHeading';
@@ -16,6 +26,9 @@ interface ProjectCardProps {
 function ProjectCard({ data, text }: ProjectCardProps) {
   const t = useT();
   const [flipped, setFlipped] = useState(false);
+  const link = data.href ?? data.repo;
+  const linkLabel = data.href ? t.projects.open : t.projects.code;
+  const LinkIcon = data.href ? FiArrowUpRight : FiGithub;
 
   return (
     <li className="h-[25rem] [perspective:1200px]">
@@ -53,19 +66,20 @@ function ProjectCard({ data, text }: ProjectCardProps) {
                   {text.role}
                 </p>
               </div>
-              {data.href ? (
+              {link ? (
                 <a
-                  href={data.href}
+                  href={link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`${t.projects.open}: ${text.title}`}
+                  aria-label={`${linkLabel}: ${text.title}`}
                   className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[var(--g-border)] text-lg transition hover:border-[var(--g-accent-2)] hover:bg-[var(--g-accent-2)] hover:text-white hover:shadow-[0_0_20px_var(--g-accent-2)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--g-accent-3)]"
                 >
-                  <FiArrowUpRight aria-hidden="true" />
+                  <LinkIcon aria-hidden="true" />
                 </a>
               ) : (
-                <span className="shrink-0 rounded-md border border-dashed border-[var(--g-border)] px-2 py-1 font-mono text-[0.65rem] tracking-wider text-[var(--g-muted)] uppercase">
-                  {t.projects.inProgress}
+                <span className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-dashed border-[var(--g-border)] px-2 py-1 font-mono text-[0.65rem] tracking-wider text-[var(--g-muted)] uppercase">
+                  <FiLock aria-hidden="true" />
+                  {t.projects.private}
                 </span>
               )}
             </div>
@@ -107,18 +121,18 @@ function ProjectCard({ data, text }: ProjectCardProps) {
             {text.title}
           </h3>
           <p className="font-body mt-4 min-h-0 flex-1 overflow-y-auto text-sm leading-relaxed text-[var(--g-muted)]">
-            {text.description}
+            {text.details}
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-3">
-            {data.href && (
+            {link && (
               <a
-                href={data.href}
+                href={link}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-lg bg-linear-to-r from-[var(--g-accent-2)] to-[var(--g-accent)] px-4 py-2 text-sm font-bold text-white shadow-[0_8px_24px_-8px_var(--g-accent-2)] transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--g-accent-3)]"
               >
-                {t.projects.open}
-                <FiArrowUpRight aria-hidden="true" />
+                {linkLabel}
+                <LinkIcon aria-hidden="true" />
               </a>
             )}
             <button
@@ -133,6 +147,69 @@ function ProjectCard({ data, text }: ProjectCardProps) {
         </article>
       </div>
     </li>
+  );
+}
+
+const earlierLink =
+  'inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-(--g-border) px-3 text-sm transition hover:border-(--g-accent-3) hover:text-(--g-accent-3) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--g-accent-3)';
+
+/** Compact list of older hiring challenges, below the featured cards. */
+function EarlierProjects() {
+  const t = useT();
+  const { earlier } = t.projects;
+
+  return (
+    <div className="mt-20">
+      <h3 className="font-display text-xl font-bold uppercase sm:text-2xl">
+        {earlier.title}
+      </h3>
+      <p className="font-body mt-2 max-w-3xl text-(--g-muted)">
+        {earlier.subtitle}
+      </p>
+      <ul className="mt-6 grid gap-4 md:grid-cols-2">
+        {earlierProjects.map((project, index) => {
+          const text = earlier.items[index];
+          return (
+            <li
+              key={project.repo}
+              className="glass flex flex-col rounded-2xl p-5"
+            >
+              <h4 className="font-display text-base font-bold">{text.title}</h4>
+              <p className="mt-1 font-mono text-[0.7rem] tracking-[0.18em] text-(--g-muted) uppercase">
+                {text.role} · {project.tags.join(' · ')}
+              </p>
+              <p className="font-body mt-3 mb-4 text-sm leading-relaxed text-(--g-muted)">
+                {text.description}
+              </p>
+              <div className="mt-auto flex flex-wrap gap-3">
+                {project.demo && (
+                  <a
+                    href={project.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${t.projects.demo}: ${text.title}`}
+                    className={earlierLink}
+                  >
+                    {t.projects.demo}
+                    <FiArrowUpRight aria-hidden="true" />
+                  </a>
+                )}
+                <a
+                  href={project.repo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${t.projects.code}: ${text.title}`}
+                  className={earlierLink}
+                >
+                  {t.projects.code}
+                  <FiGithub aria-hidden="true" />
+                </a>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }
 
@@ -161,6 +238,7 @@ export default function ProjectsSection() {
             />
           ))}
         </ul>
+        <EarlierProjects />
       </div>
     </section>
   );

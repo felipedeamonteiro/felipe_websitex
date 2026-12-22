@@ -1,4 +1,11 @@
-import { FiBriefcase, FiGithub, FiHome, FiMail, FiUser } from 'react-icons/fi';
+import {
+  FiBriefcase,
+  FiGithub,
+  FiHome,
+  FiLinkedin,
+  FiMail,
+  FiUser,
+} from 'react-icons/fi';
 import { profile } from '../../content/profile';
 import useT from '../../i18n/useT';
 
@@ -32,6 +39,15 @@ export default function SideRail() {
           <item.icon aria-hidden="true" />
         </a>
       ))}
+      <a
+        href={profile.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="LinkedIn"
+        className="glass flex h-10 w-10 items-center justify-center rounded-xl text-[var(--g-muted)] transition hover:text-[var(--g-accent-3)] hover:shadow-[0_0_18px_-4px_var(--g-accent-3)] focus-visible:outline-2 focus-visible:outline-[var(--g-accent-3)]"
+      >
+        <FiLinkedin aria-hidden="true" />
+      </a>
       <a
         href={profile.github}
         target="_blank"

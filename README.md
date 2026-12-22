@@ -25,8 +25,18 @@ Open [http://localhost:3003](http://localhost:3003).
 The contact form needs these values in `.env.local`:
 
 - `USER_MAIL`: Gmail address used by Nodemailer
-- `MAIL_PASSWORD`: Gmail app password (not the account password)
+- `MAIL_PASSWORD`: 16-letter Google app password (Gmail rejects the account password)
 - `DESTINATION_MAIL`: address that receives contact messages
+
+Set the same three variables in the Vercel project (Settings > Environment
+Variables) and redeploy, or the form answers 503 in production.
+
+### Limiting requests in production
+
+The API limits each visitor to 5 attempts per 10 minutes, but every server
+instance counts separately. Add the shared limit in Vercel: Firewall > Rules >
+new rule, path equals `/api/contact` and method equals `POST`, action
+**Rate Limit**, 10 requests per 600 seconds by IP, then publish.
 
 Environment files are ignored by Git. Do not commit credentials.
 

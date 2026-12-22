@@ -182,52 +182,99 @@ const ptBR = {
   projects: {
     label: 'Projetos',
     title: 'Projetos em destaque',
-    subtitle: 'Desafios técnicos de processos seletivos',
+    subtitle:
+      'Produtos completos, do banco de dados à interface, na web e no celular',
     items: [
       {
-        title: 'Caos Focado',
-        role: 'Dev Front-end',
+        title: 'DojoFind Web + API',
+        role: 'CEO/CTO · Full-Stack',
         description:
-          'Listagem de clínicas e formulário para cadastrar novas, seguindo o layout, integrando a API dos Correios e implementando ordenação.',
-        alt: 'Tela do teste Caos Focado',
+          'Plataforma no ar que conecta praticantes, academias, profissionais de saúde e lojas do universo das artes marciais.',
+        alt: 'Página inicial do DojoFind',
         details:
-          'O projeto se baseia em construir uma listagem de clínicas previamente fornecidas e um formulário para adicionar novas clínicas. A tarefa incluía seguir o layout, integrar a API dos Correios e implementar ordenação.',
+          'Rede social, busca de academias no mapa, eventos com inscrição paga, marketplace com pagamento protegido e gestão de academias em um só produto. Next.js no front-end e API em Fastify com PostgreSQL, mensagens em tempo real por WebSocket, 4 idiomas e mais de mil arquivos de teste automatizado.',
       },
       {
-        title: 'Credere',
-        role: 'Dev Back-end',
+        title: 'DojoFind App',
+        role: 'CEO/CTO · Mobile',
         description:
-          'Projeto full-stack com back-end na Digital Ocean e front-end na Vercel. A aplicação controla uma sonda que se move em um plano 2D.',
-        alt: 'Tela do teste Credere',
+          'O DojoFind no bolso: app para iOS e Android que usa a mesma API da versão web.',
+        alt: 'Três telas do app DojoFind: marketplace, mapa de academias e painel',
         details:
-          'Projeto full-stack com backend hospedado na Digital Ocean e frontend na Vercel. A aplicação controla uma sonda que se locomove em um plano 2D.',
+          'App em React Native e Expo com mapa de academias, feed social, marketplace, eventos, check-in por QR code e notificações push. Compartilha a API com a web, fala 4 idiomas e tem centenas de arquivos de teste automatizado.',
       },
       {
-        title: 'Venturus',
-        role: 'Dev Front-end',
+        title: 'DojoFind Backoffice',
+        role: 'CEO/CTO · Full-Stack',
         description:
-          'Dashboard inspirada no Cartola FC para montar times de futebol usando uma API externa. Um dos layouts mais desafiadores que desenvolvi.',
-        alt: 'Tela do teste Venturus',
+          'Painel administrativo que cuida da operação do DojoFind: usuários, pagamentos, eventos e suporte.',
+        alt: 'Painel administrativo do DojoFind com dados de demonstração',
         details:
-          'Dashboard inspirada no Cartola FC para criar times personalizados de futebol usando uma API externa. O layout complexo tornou este um dos trabalhos mais desafiadores que desenvolvi.',
+          'Reúne indicadores, assinaturas, cupons, reembolsos, repasses, disputas, denúncias e chamados em um painel. Tem níveis de acesso, log de atividades e sessões com renovação segura de token. Feito com Next.js, TanStack Query e Recharts. A imagem usa dados fictícios.',
       },
       {
-        title: 'Code Miner',
-        role: 'Dev Full-Stack',
-        description: 'Ainda em construção.',
-        alt: 'Tela do teste Code Miner',
-        details: 'Ainda em construção.',
+        title: 'Miosótis ABC',
+        role: 'Full-Stack',
+        description:
+          'Site institucional e plataforma de gestão para uma loja maçônica, com conteúdo editável sem mexer em código.',
+        alt: 'Página inicial da versão de demonstração do site Miosótis ABC',
+        details:
+          'Site público com calendário, notícias, biblioteca e acervo musical, mais um CMS próprio e uma tesouraria com livro-razão de partidas dobradas, conciliação bancária e relatórios em PDF, CSV e XLSX. Em versão de demonstração, com dados fictícios e centenas de arquivos de teste.',
       },
       {
-        title: 'Conta Simples',
-        role: 'Dev Full-Stack',
-        description: 'Back-end pronto, com o front-end ainda em construção.',
-        alt: 'Tela do teste Conta Simples',
-        details: 'Backend pronto, com o frontend ainda em construção.',
+        title: 'The Resident Zombie',
+        role: 'Full-Stack',
+        description:
+          'API em Python e painel cyberpunk para uma rede de sobreviventes trocar recursos e rastrear infecções.',
+        alt: 'Painel do The Resident Zombie com indicadores de sobreviventes',
+        details:
+          'Desafio full-stack com código aberto. A API em Django REST valida trocas por pontos e as executa de forma atômica: ou tudo acontece, ou nada muda. O front-end em Next.js traz filtros e relatórios. Roda com Docker, vem com dados de exemplo e tem 66 testes automatizados.',
+      },
+      {
+        title: 'Este portfólio',
+        role: 'Front-end · Design',
+        description:
+          'O site que você está vendo: 3D em tempo real, parallax e 4 idiomas, com código aberto.',
+        alt: 'Página inicial deste portfólio',
+        details:
+          'Next.js com cenas 3D em Three.js que só carregam quando chegam perto da tela, cidade neon gerada em SVG, temas claro e escuro e formulário de contato validado no cliente e no servidor. Respeita quem prefere menos movimento e funciona por teclado.',
       },
     ],
+    earlier: {
+      title: 'Trabalhos anteriores',
+      subtitle:
+        'Desafios de processos seletivos que mostram a base do meu trabalho.',
+      items: [
+        {
+          title: 'Venturus · Gestor de times',
+          role: 'Front-end',
+          description:
+            'Monte seu time de futebol arrastando jogadores para o campo, com 10 formações táticas e busca em uma API de dados reais. O painel compara os times pela média de idade.',
+        },
+        {
+          title: 'Credere · Sonda em Marte',
+          role: 'Full-Stack',
+          description:
+            'API que pilota uma sonda em uma malha 5×5: interpreta os comandos, bloqueia saídas do terreno e guarda a posição de cada piloto. Com testes unitários e deploy contínuo via GitHub Actions.',
+        },
+        {
+          title: 'Conta Simples · API bancária',
+          role: 'Back-end',
+          description:
+            'API de conta empresarial com login JWT, saldo, cartões e transações de débito e crédito que respeitam saldo e limite. Organizada por domínio, com injeção de dependências.',
+        },
+        {
+          title: 'Caos Focado · Clínicas',
+          role: 'Front-end',
+          description:
+            'Lista de clínicas com ordenação e cadastro que preenche o endereço a partir do CEP, com máscaras e validação dos dados.',
+        },
+      ],
+    },
     open: 'Abrir projeto',
-    inProgress: 'Em construção',
+    code: 'Ver código',
+    demo: 'Ver demo',
+    private: 'Privado',
     details: 'Detalhes',
     back: 'Voltar',
     detailsOf: 'Ver detalhes de',
@@ -275,6 +322,7 @@ const ptBR = {
     subtitle: 'Deixe sua mensagem para batermos um papo.',
     locationLabel: 'Localização',
     locationValue: 'Brasil',
+    linkedinLabel: 'LinkedIn',
     githubLabel: 'GitHub',
     globeCaption: 'Do Brasil para o mundo',
     formLabel: 'Formulário de contato',
@@ -288,6 +336,7 @@ const ptBR = {
     sending: 'Enviando...',
     success: 'Mensagem enviada com sucesso!',
     error: 'Não foi possível enviar a mensagem. Tente novamente.',
+    tooMany: 'Muitas mensagens em pouco tempo. Tente novamente mais tarde.',
     errors: {
       nameMin: 'Informe seu nome.',
       nameMax: 'O nome deve ter no máximo 100 caracteres.',
@@ -318,9 +367,8 @@ const ptBR = {
     experienceTitle: 'Experiência Profissional',
     experienceSubtitle: 'Etapas da carreira profissional',
     projectsTitle: 'Projetos',
-    projectsSubtitle: 'Projetos de testes de processos seletivos de empresas',
-    projectTestTitle: 'Teste para {role} - {title}',
-    projectInProgress: 'Projeto em construção',
+    projectsSubtitle:
+      'Produtos completos, do banco de dados à interface, na web e no celular',
     aboutTitle: 'Sobre mim',
     photoAlt: 'Foto de Felipe',
     whoAmI: 'Quem sou eu?',

@@ -180,52 +180,99 @@ const es = {
   projects: {
     label: 'Proyectos',
     title: 'Proyectos destacados',
-    subtitle: 'Desafíos técnicos de procesos de selección',
+    subtitle:
+      'Productos completos, de la base de datos a la interfaz, en la web y en el móvil',
     items: [
       {
-        title: 'Caos Focado',
-        role: 'Dev Front-end',
+        title: 'DojoFind Web + API',
+        role: 'CEO/CTO · Full-Stack',
         description:
-          'Listado de clínicas y formulario para registrar nuevas, siguiendo el layout, integrando la API de Correios e implementando ordenamiento.',
-        alt: 'Pantalla de la prueba Caos Focado',
+          'Plataforma en línea que conecta a practicantes, academias, profesionales de la salud y tiendas de artes marciales.',
+        alt: 'Página de inicio de DojoFind',
         details:
-          'El proyecto consiste en construir un listado de clínicas proporcionadas previamente y un formulario para agregar nuevas. La tarea incluía seguir el layout, integrar la API de Correios e implementar ordenamiento.',
+          'Red social, búsqueda de academias en el mapa, eventos con inscripción de pago, marketplace con pago protegido y gestión de academias en un solo producto. Front-end en Next.js y API en Fastify con PostgreSQL, mensajes en tiempo real por WebSocket, 4 idiomas y más de mil archivos de pruebas automatizadas.',
       },
       {
-        title: 'Credere',
-        role: 'Dev Back-end',
+        title: 'DojoFind App',
+        role: 'CEO/CTO · Mobile',
         description:
-          'Proyecto full-stack con back-end en Digital Ocean y front-end en Vercel. La aplicación controla una sonda que se mueve en un plano 2D.',
-        alt: 'Pantalla de la prueba Credere',
+          'DojoFind en el bolsillo: app para iOS y Android que usa la misma API que la versión web.',
+        alt: 'Tres pantallas de la app DojoFind: marketplace, mapa de academias y panel',
         details:
-          'Proyecto full-stack con back-end alojado en Digital Ocean y front-end en Vercel. La aplicación controla una sonda que se desplaza en un plano 2D.',
+          'App en React Native y Expo con mapa de academias, feed social, marketplace, eventos, check-in por código QR y notificaciones push. Comparte la API con la web, habla 4 idiomas y tiene cientos de archivos de pruebas automatizadas.',
       },
       {
-        title: 'Venturus',
-        role: 'Dev Front-end',
+        title: 'DojoFind Backoffice',
+        role: 'CEO/CTO · Full-Stack',
         description:
-          'Dashboard inspirado en Cartola FC para armar equipos de fútbol usando una API externa. Uno de los layouts más desafiantes que he desarrollado.',
-        alt: 'Pantalla de la prueba Venturus',
+          'Panel administrativo que gestiona la operación de DojoFind: usuarios, pagos, eventos y soporte.',
+        alt: 'Panel administrativo de DojoFind con datos de demostración',
         details:
-          'Dashboard inspirado en Cartola FC para crear equipos de fútbol personalizados usando una API externa. El layout complejo lo convirtió en uno de los trabajos más desafiantes que he desarrollado.',
+          'Reúne indicadores, suscripciones, cupones, reembolsos, pagos a vendedores, disputas, denuncias y tickets en un solo panel. Tiene niveles de acceso, registro de actividad y sesiones con renovación segura de tokens. Hecho con Next.js, TanStack Query y Recharts. La imagen usa datos ficticios.',
       },
       {
-        title: 'Code Miner',
-        role: 'Dev Full-Stack',
-        description: 'Aún en construcción.',
-        alt: 'Pantalla de la prueba Code Miner',
-        details: 'Aún en construcción.',
+        title: 'Miosótis ABC',
+        role: 'Full-Stack',
+        description:
+          'Sitio institucional y plataforma de gestión para una logia masónica, con contenido editable sin tocar código.',
+        alt: 'Página de inicio de la versión de demostración de Miosótis ABC',
+        details:
+          'Sitio público con calendario, noticias, biblioteca y colección musical, más un CMS propio y una tesorería con libro mayor de partida doble, conciliación bancaria e informes en PDF, CSV y XLSX. En versión de demostración, con datos ficticios y cientos de archivos de pruebas.',
       },
       {
-        title: 'Conta Simples',
-        role: 'Dev Full-Stack',
-        description: 'Back-end listo, con el front-end aún en construcción.',
-        alt: 'Pantalla de la prueba Conta Simples',
-        details: 'Back-end listo, con el front-end aún en construcción.',
+        title: 'The Resident Zombie',
+        role: 'Full-Stack',
+        description:
+          'API en Python y panel cyberpunk para que una red de supervivientes intercambie recursos y rastree infecciones.',
+        alt: 'Panel de The Resident Zombie con indicadores de supervivientes',
+        details:
+          'Desafío full-stack de código abierto. La API en Django REST valida los intercambios por puntos y los ejecuta de forma atómica: o sucede todo, o no cambia nada. El front-end en Next.js incluye filtros e informes. Funciona con Docker, trae datos de ejemplo y tiene 66 pruebas automatizadas.',
+      },
+      {
+        title: 'Este portafolio',
+        role: 'Front-end · Diseño',
+        description:
+          'El sitio que estás viendo: 3D en tiempo real, parallax y 4 idiomas, con código abierto.',
+        alt: 'Página de inicio de este portafolio',
+        details:
+          'Next.js con escenas 3D en Three.js que solo cargan al acercarse a la pantalla, una ciudad neón generada en SVG, temas claro y oscuro y formulario de contacto validado en cliente y servidor. Respeta a quien prefiere menos movimiento y funciona con el teclado.',
       },
     ],
+    earlier: {
+      title: 'Trabajos anteriores',
+      subtitle:
+        'Desafíos de procesos de selección que muestran la base de mi trabajo.',
+      items: [
+        {
+          title: 'Venturus · Gestor de equipos',
+          role: 'Front-end',
+          description:
+            'Arma tu equipo de fútbol arrastrando jugadores al campo, con 10 formaciones y búsqueda en una API de datos reales. El panel compara los equipos por edad media.',
+        },
+        {
+          title: 'Credere · Sonda en Marte',
+          role: 'Full-Stack',
+          description:
+            'API que pilota una sonda en una cuadrícula de 5×5: interpreta los comandos, bloquea las salidas del terreno y guarda la posición de cada piloto. Con pruebas unitarias y despliegue continuo con GitHub Actions.',
+        },
+        {
+          title: 'Conta Simples · API bancaria',
+          role: 'Back-end',
+          description:
+            'API de cuenta empresarial con login JWT, saldo, tarjetas y transacciones de débito y crédito que respetan saldo y límite. Organizada por dominio, con inyección de dependencias.',
+        },
+        {
+          title: 'Caos Focado · Clínicas',
+          role: 'Front-end',
+          description:
+            'Lista de clínicas con ordenamiento y registro que completa la dirección a partir del código postal, con máscaras y validación de datos.',
+        },
+      ],
+    },
     open: 'Abrir proyecto',
-    inProgress: 'En construcción',
+    code: 'Ver código',
+    demo: 'Ver demo',
+    private: 'Privado',
     details: 'Detalles',
     back: 'Volver',
     detailsOf: 'Ver detalles de',
@@ -273,6 +320,7 @@ const es = {
     subtitle: 'Déjame tu mensaje y conversemos.',
     locationLabel: 'Ubicación',
     locationValue: 'Brasil',
+    linkedinLabel: 'LinkedIn',
     githubLabel: 'GitHub',
     globeCaption: 'Desde Brasil para el mundo',
     formLabel: 'Formulario de contacto',
@@ -286,6 +334,8 @@ const es = {
     sending: 'Enviando...',
     success: '¡Mensaje enviado con éxito!',
     error: 'No fue posible enviar el mensaje. Inténtalo de nuevo.',
+    tooMany:
+      'Demasiados mensajes en poco tiempo. Inténtalo de nuevo más tarde.',
     errors: {
       nameMin: 'Ingresa tu nombre.',
       nameMax: 'El nombre debe tener como máximo 100 caracteres.',
@@ -316,9 +366,8 @@ const es = {
     experienceTitle: 'Experiencia Profesional',
     experienceSubtitle: 'Etapas de la carrera profesional',
     projectsTitle: 'Proyectos',
-    projectsSubtitle: 'Pruebas técnicas de procesos de selección de empresas',
-    projectTestTitle: 'Prueba para {role} - {title}',
-    projectInProgress: 'Proyecto en construcción',
+    projectsSubtitle:
+      'Productos completos, de la base de datos a la interfaz, en la web y en el móvil',
     aboutTitle: 'Sobre mí',
     photoAlt: 'Foto de Felipe',
     whoAmI: '¿Quién soy?',

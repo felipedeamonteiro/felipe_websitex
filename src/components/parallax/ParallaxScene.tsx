@@ -158,21 +158,22 @@ export default function ParallaxScene({
           />
         </Layer>
 
-        {/* Title sits between the far and near layers, so towers rise over it. */}
+        {/* Title sits between the far and near layers. Its size is capped by the
+            viewport height so the mid skyline doesn't cover the subtitle. */}
         <motion.div
           style={{ y: titleY, opacity: titleOpacity, scale: titleScale }}
-          className="absolute inset-x-0 top-[16%] z-10 px-6 text-center"
+          className="absolute inset-x-0 top-[max(16%,5.25rem)] z-10 px-6 text-center [@media(max-height:500px)]:top-19"
         >
-          <p className="glass inline-block rounded-md px-3 py-1.5 font-mono text-xs tracking-[0.35em] text-[var(--color-neon-cyan)] uppercase sm:text-sm">
+          <p className="glass bg-void/80! inline-block rounded-md px-3 py-1.5 font-mono text-xs tracking-[0.35em] text-[var(--color-neon-cyan)] uppercase sm:text-sm">
             {t.parallax.kicker}
           </p>
           <Heading
             id="parallax-title"
-            className="font-display mx-auto mt-5 max-w-5xl text-[clamp(2.4rem,7.5vw,6.5rem)] leading-[0.95] font-black text-balance uppercase"
+            className="font-display mx-auto mt-5 max-w-5xl text-[clamp(2.2rem,min(7.5vw,9svh),6.5rem)] leading-[0.95] font-black text-balance uppercase [@media(max-height:500px)]:mt-2 [@media(max-height:500px)]:text-[1.7rem]"
           >
             <span className="text-chrome">{t.parallax.title}</span>
           </Heading>
-          <p className="font-body mt-6 text-lg text-[var(--g-muted)] sm:text-xl">
+          <p className="font-body mt-6 text-lg text-(--g-text) [text-shadow:0_0_14px_#05040f,0_1px_3px_#05040f] sm:text-xl [@media(max-height:500px)]:mt-1.5 [@media(max-height:500px)]:text-base">
             {t.parallax.subtitle}
           </p>
         </motion.div>
@@ -213,13 +214,9 @@ export default function ParallaxScene({
           pointerX={pointerX}
           travel={620}
           depth={-34}
-          className="inset-x-[-8%] -bottom-[30%] z-30 h-[95%]"
+          className="inset-x-0 bottom-0 z-30 h-[min(62svh,7.5rem+30vw)]"
         >
-          <NeonTowers
-            signA={t.parallax.signA}
-            signB={t.parallax.signB}
-            className="h-full w-full"
-          />
+          <NeonTowers signA={t.parallax.signA} signB={t.parallax.signB} />
         </Layer>
 
         {/* Synthwave neon grid floor */}
