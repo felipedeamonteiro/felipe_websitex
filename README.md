@@ -82,6 +82,20 @@ deploys to production.
   `www` redirects to it (308).
 - `https://felipe-websitex.vercel.app` still serves the same site.
 
+### Google and link previews
+
+Every page sends its title, description and preview image (`public/og/`, one per
+language). `public/sitemap.xml` and `public/robots.txt` guide search engines, and
+the main page tells Google that the `www` address is the official one.
+
+To get listed sooner, open [Google Search Console](https://search.google.com/search-console),
+add `felipedeamonteiro.com` as a **Domain** property, create the TXT record it
+gives you in Vercel (**Domains > felipedeamonteiro.com > DNS Records**), then
+submit `https://www.felipedeamonteiro.com/sitemap.xml` under **Sitemaps**.
+
+LinkedIn caches previews: refresh them with the
+[Post Inspector](https://www.linkedin.com/post-inspector/).
+
 ### Environment variables in production
 
 In **Settings > Environment Variables**, set `USER_MAIL`, `MAIL_PASSWORD` and

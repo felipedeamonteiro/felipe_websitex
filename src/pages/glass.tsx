@@ -1,4 +1,3 @@
-import Head from 'next/head';
 import AboutSection from '../components/glass/AboutSection';
 import { ContactSection, GlassFooter } from '../components/glass/ContactFooter';
 import ExperienceSection from '../components/glass/ExperienceSection';
@@ -8,6 +7,7 @@ import ProjectsSection from '../components/glass/ProjectsSection';
 import ServicesSection from '../components/glass/ServicesSection';
 import SideRail from '../components/glass/SideRail';
 import { ProcessSection, ToolsSection } from '../components/glass/ToolsProcess';
+import Seo from '../components/shared/Seo';
 import useT from '../i18n/useT';
 
 interface GlassPageProps {
@@ -20,12 +20,7 @@ export default function GlassPage({ toggleTheme, theme }: GlassPageProps) {
 
   return (
     <div className="glass-theme font-body relative min-h-screen overflow-x-clip bg-(--g-bg) selection:bg-(--g-accent-2) selection:text-white">
-      <Head>
-        <title>{t.meta.glassTitle}</title>
-        <meta name="description" content={t.meta.glassDescription} />
-        {/* Alternative layout: reachable by URL only, kept out of search results. */}
-        <meta name="robots" content="noindex" />
-      </Head>
+      <Seo title={t.meta.glassTitle} path="/glass" noindex />
       <div className="cyber-backdrop" aria-hidden="true" />
       <GlassNavbar
         darkMode={theme.title === 'dark'}

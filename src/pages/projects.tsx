@@ -1,11 +1,14 @@
 import Head from 'next/head';
 import Link from 'next/link';
+import { profile } from '../content/profile';
 
 export default function ProjectsPage() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-(--section-background) px-6 text-center text-(--text)">
       <Head>
         <title>Projetos | Felipe Monteiro</title>
+        {/* Same Portuguese page in every locale. */}
+        <link rel="canonical" href={`${profile.siteUrl}/projects`} />
       </Head>
       <h1 className="font-display text-3xl font-bold">Projetos</h1>
       <p className="mt-4 max-w-lg text-(--muted)">

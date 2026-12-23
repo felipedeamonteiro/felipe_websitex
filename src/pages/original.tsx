@@ -1,4 +1,3 @@
-import Head from 'next/head';
 import { useState } from 'react';
 import AboutMe from '../components/AboutMe';
 import ContactMe from '../components/ContactMe';
@@ -8,6 +7,7 @@ import IntroContainer from '../components/IntroContainer';
 import Navbar from '../components/Navbar';
 import Projects from '../components/Projects';
 import Sidebar from '../components/Sidebar';
+import Seo from '../components/shared/Seo';
 import useT from '../i18n/useT';
 
 interface HomeProps {
@@ -23,10 +23,7 @@ export default function Home({ toggleTheme, theme }: HomeProps) {
 
   return (
     <>
-      <Head>
-        <title>{t.original.title}</title>
-        <meta name="robots" content="noindex" />
-      </Head>
+      <Seo title={t.original.title} path="/original" noindex />
       <Navbar
         isSidebarOpen={isSidebarOpen}
         onToggleSidebar={() => setIsSidebarOpen((isOpen) => !isOpen)}

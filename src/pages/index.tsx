@@ -1,4 +1,3 @@
-import Head from 'next/head';
 import { useWebGLSupport } from '../components/cyber/canvas/useCanvasSupport';
 import AboutSection from '../components/glass/AboutSection';
 import { ContactSection, GlassFooter } from '../components/glass/ContactFooter';
@@ -11,6 +10,7 @@ import SideRail from '../components/glass/SideRail';
 import { ProcessSection } from '../components/glass/ToolsProcess';
 import WorkstationSection from '../components/home/WorkstationSection';
 import ParallaxScene from '../components/parallax/ParallaxScene';
+import Seo from '../components/shared/Seo';
 import useT from '../i18n/useT';
 
 interface HomeProps {
@@ -29,10 +29,7 @@ export default function Home({ toggleTheme, theme }: HomeProps) {
 
   return (
     <div className="glass-theme font-body relative min-h-screen overflow-x-clip bg-(--g-bg) selection:bg-(--g-accent-2) selection:text-white">
-      <Head>
-        <title>{t.meta.glassTitle}</title>
-        <meta name="description" content={t.meta.glassDescription} />
-      </Head>
+      <Seo title={t.meta.glassTitle} path="/" />
       <div className="cyber-backdrop" aria-hidden="true" />
       <GlassNavbar
         darkMode={theme.title === 'dark'}

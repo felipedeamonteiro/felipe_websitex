@@ -93,7 +93,7 @@ src/
     cyber/          /cyber sections (CyberSections.tsx), motion variants, tilt hook, SectionWrapper
       canvas/       three.js canvases, all client-only via next/dynamic (index.ts)
     parallax/       ParallaxScene (sticky 250vh scene), cityShapes (SVG skyline/towers/stars), ParallaxChapters
-    shared/         CompanyLinks, ContactForm, HoneypotField, LanguageSwitcher, MiniHeader, ModelCredits, SectionHeading, ShootingStars
+    shared/         CompanyLinks, ContactForm, HoneypotField, LanguageSwitcher, MiniHeader, ModelCredits, SectionHeading, Seo, ShootingStars
     AboutMe, Card3D, ContactMe, Experience, Footer, IntroContainer, Navbar, Sidebar, Input, TextArea,
     Buttons/*, BulbSwitch  -> the original page (/original); Buttons + BulbSwitch are reused everywhere
   instrumentation-client.ts  BotID setup (routes it protects)
@@ -105,6 +105,8 @@ src/
   hooks/useDeviceScreenSize.tsx  legacy, currently unused
 public/
   models/desktop_pc.glb, planet.glb, LICENSES.txt   (CC BY 4.0, meshopt + webp compressed)
+  og/*.jpg                                          link-preview image per locale
+  robots.txt, sitemap.xml                           search engines
   projects/*.webp                                   covers of the featured project cards
   tech/*.png                                        textures for the /cyber tech balls
   *.png|jpg                                         photos, company logos, project screenshots
@@ -265,8 +267,20 @@ styles are untouched.
 - Dashboard-only settings: `USER_MAIL`, `MAIL_PASSWORD`, `DESTINATION_MAIL`, and
   the Firewall rate-limit rule for `POST /api/contact`. Steps are in README.md >
   Deployment. The CLI on the owner's machine is not logged in or linked.
-- The code has no hard-coded site URL. There are no canonical, hreflang or Open
-  Graph tags yet; if added, use the `www` host.
+- The site address lives in `profile.siteUrl` and, by hand, in
+  `public/robots.txt` and `public/sitemap.xml`. Change all three together.
+
+## SEO and link previews
+
+- `shared/Seo` renders title, description, Open Graph/X tags and, on indexed
+  pages, canonical, hreflang (4 locales + `x-default`) and Person JSON-LD. Use
+  it in every page (`noindex` for the alternative layouts); `/projects` is a
+  Portuguese stub with its own `Head` and canonical.
+- `public/og/{pt-BR,en,es,ja}.jpg` (1200x630) are static images showing the name,
+  `hero.kicker`, photo and domain. They do not follow text or photo changes:
+  redo them if any of those change. Keep them under ~300 KB (WhatsApp).
+- `robots.txt` must not block the alternative layouts, or crawlers never see
+  their `noindex`. Add new indexed pages to `sitemap.xml` in all locales.
 
 ## Contact API and security
 
@@ -352,6 +366,7 @@ styles are untouched.
 - Navbar neon border animation runs on hover again; company website links in the
   timelines; education reduced to the Mechanical Engineering degree.
 - Domain `felipedeamonteiro.com` bought and live on Vercel.
+- Link previews, canonical/hreflang tags, JSON-LD, `robots.txt` and `sitemap.xml` added.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

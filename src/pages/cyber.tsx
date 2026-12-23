@@ -1,4 +1,3 @@
-import Head from 'next/head';
 import { StarsCanvas } from '../components/cyber/canvas';
 import { useWebGLSupport } from '../components/cyber/canvas/useCanvasSupport';
 import {
@@ -11,6 +10,7 @@ import {
   CyberTech,
 } from '../components/cyber/CyberSections';
 import MiniHeader from '../components/shared/MiniHeader';
+import Seo from '../components/shared/Seo';
 import useT from '../i18n/useT';
 
 export default function CyberPage() {
@@ -19,12 +19,7 @@ export default function CyberPage() {
 
   return (
     <div className="glass-theme dark font-body relative min-h-screen overflow-x-clip bg-[#050816] [--g-bg-2:#0b0623] [--g-bg:#050816]">
-      <Head>
-        <title>{t.meta.cyberTitle}</title>
-        <meta name="description" content={t.meta.glassDescription} />
-        {/* Alternative layout: reachable by URL only, kept out of search results. */}
-        <meta name="robots" content="noindex" />
-      </Head>
+      <Seo title={t.meta.cyberTitle} path="/cyber" noindex />
       <div className="cyber-backdrop" aria-hidden="true" />
       {webgl && <StarsCanvas />}
       <MiniHeader />

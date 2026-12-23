@@ -40,6 +40,8 @@ export const profile = {
   firstName: 'Felipe',
   lastName: 'Monteiro',
   fullName: 'Felipe de Alcântara Monteiro',
+  /** Main address of the site (no trailing slash). */
+  siteUrl: 'https://www.felipedeamonteiro.com',
   github: 'https://github.com/felipedeamonteiro',
   linkedin: 'https://www.linkedin.com/in/felipeamonteiro/',
   /** First professional software-development role (Letrus). */

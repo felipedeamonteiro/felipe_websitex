@@ -1,0 +1,6 @@
+# The alternative layouts are not blocked here: crawlers must be able to read
+# their noindex tag.
+User-agent: *
+Disallow: /api/
+
+Sitemap: https://www.felipedeamonteiro.com/sitemap.xml
