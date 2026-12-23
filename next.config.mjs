@@ -1,7 +1,15 @@
 const securityHeaders = [
-  // No other site may show this one inside a frame (clickjacking).
-  { key: 'Content-Security-Policy', value: "frame-ancestors 'none'" },
-  { key: 'X-Frame-Options', value: 'DENY' },
+  {
+    key: 'Content-Security-Policy',
+    value: [
+      // No other site may show this one inside a frame (clickjacking).
+      "frame-ancestors 'self'",
+      "object-src 'none'",
+      "base-uri 'self'",
+      "form-action 'self'",
+    ].join('; '),
+  },
+  { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
   // Production only: `next dev` serves one of its scripts with a wrong MIME type.
   ...(process.env.NODE_ENV === 'production'
     ? [{ key: 'X-Content-Type-Options', value: 'nosniff' }]
@@ -17,6 +25,8 @@ const securityHeaders = [
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Inlined in client and server alike, so both sides always agree.
+  env: { BOTID_ENABLED: process.env.VERCEL ? '1' : '' },
   transpilePackages: ['three'],
   i18n: {
     locales: ['pt-BR', 'en', 'es', 'ja'],

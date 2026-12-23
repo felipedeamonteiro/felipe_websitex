@@ -33,6 +33,9 @@ Variables) and redeploy, or the form answers 503 in production.
 
 ### Limiting requests in production
 
+Vercel BotID (free Basic level) checks form submissions automatically on Vercel
+and is off everywhere else.
+
 The API limits each visitor to 5 attempts per 10 minutes, but every server
 instance counts separately. Add the shared limit in Vercel: Firewall > Rules >
 new rule, path equals `/api/contact` and method equals `POST`, action

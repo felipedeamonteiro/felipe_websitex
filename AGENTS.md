@@ -284,13 +284,21 @@ styles are untouched.
 - `next dev` writes the managed block at the bottom of this file. Leave it.
 - Keep `.env.local` out of git (Gmail app password for Nodemailer).
 - `/api/contact` protection, in order: same-origin check (403), 5 attempts per IP
-  per 10 min (429), zod, `website` honeypot (400), 30 emails per hour in total
+  per 10 min (429), zod, `website` honeypot (400), Vercel BotID
+  (403), 30 emails per hour in total
   (429), SMTP timeouts, 32kb body cap. Limits are in memory per instance
   (`src/utils/rateLimit.ts`); the shared limit is a Vercel Firewall rule (see
   README). To test with curl, send an `Origin` header matching the host. Both
   forms must render `HoneypotField` and handle 429 with `t.contact.tooMany`.
-- Security headers live in `next.config.mjs`. The CSP only sets
-  `frame-ancestors`; a script CSP would need to allow the inline theme script.
+- BotID (`botid`) runs only on Vercel (`BOTID_ENABLED`, inlined by
+  `next.config.mjs`): `src/instrumentation-client.ts` lists the protected routes
+  and the handler calls `checkBotId()`; keep both in sync or every visitor is
+  treated as a bot. The server check fails open, but if a visitor's browser can't load the
+  BotID script the request is never sent and the form shows its error. curl against production always gets 403:
+  test the live form in a browser.
+- Security headers live in `next.config.mjs`. The CSP has no `script-src`: it
+  would have to allow the inline theme script, the WASM model decoder and
+  BotID, which can only be tested on a Vercel deployment.
 - Contact API status codes: **503** = `USER_MAIL` / `MAIL_PASSWORD` /
   `DESTINATION_MAIL` missing (set them in Vercel too, then redeploy);
   **502** = Gmail refused the login or send. `MAIL_PASSWORD` must be a 16-letter
@@ -316,7 +324,7 @@ styles are untouched.
 - Projects: old hiring challenges replaced by 6 featured projects; the
   challenges moved to a compact "earlier work" list.
 - LinkedIn link added next to GitHub.
-- Contact API hardened against spam and floods; security headers added.
+- Contact API hardened against spam and floods; security headers and Vercel BotID added.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

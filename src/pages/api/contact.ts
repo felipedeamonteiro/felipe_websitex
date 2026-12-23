@@ -1,3 +1,4 @@
+import { checkBotId } from 'botid/server';
 import type { NextApiRequest, NextApiResponse } from 'next';
 import nodemailer from 'nodemailer';
 import { contactSchema } from '../../schemas/contact';
@@ -25,6 +26,25 @@ function isSameOrigin(req: NextApiRequest): boolean {
   const { origin, host } = req.headers;
   if (!origin || !host || !URL.canParse(origin)) return false;
   return new URL(origin).host === host;
+}
+
+/**
+ * Vercel BotID verdict (only on Vercel). If the service itself fails, the
+ * message goes through: the other limits still apply and no real contact is
+ * lost to an outage.
+ */
+async function isBot(req: NextApiRequest): Promise<boolean> {
+  if (process.env.BOTID_ENABLED !== '1') return false;
+
+  try {
+    const verdict = await checkBotId({
+      advancedOptions: { headers: req.headers },
+    });
+    return verdict.isBot;
+  } catch (error) {
+    console.error('BotID check failed, letting the message through:', error);
+    return false;
+  }
 }
 
 function tooManyRequests(
@@ -83,6 +103,11 @@ export default async function handler(
 
   if (parsedBody.data.website) {
     res.status(400).json({ message: 'Revise os campos e tente novamente.' });
+    return;
+  }
+
+  if (await isBot(req)) {
+    res.status(403).json({ message: 'Envio não permitido.' });
     return;
   }
 
