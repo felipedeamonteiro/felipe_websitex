@@ -1,5 +1,7 @@
 # Felipe Monteiro — Portfolio
 
+**Live site: [www.felipedeamonteiro.com](https://www.felipedeamonteiro.com)**
+
 Personal portfolio built with Next.js, React, TypeScript, Tailwind CSS, three.js (React Three Fiber), Motion, React Hook Form, and Zod.
 
 Contributors and AI agents: read [`AGENTS.md`](AGENTS.md) first. It documents the architecture, design system, i18n and conventions, and must be updated with every feature change.
@@ -28,20 +30,8 @@ The contact form needs these values in `.env.local`:
 - `MAIL_PASSWORD`: 16-letter Google app password (Gmail rejects the account password)
 - `DESTINATION_MAIL`: address that receives contact messages
 
-Set the same three variables in the Vercel project (Settings > Environment
-Variables) and redeploy, or the form answers 503 in production.
-
-### Limiting requests in production
-
-Vercel BotID (free Basic level) checks form submissions automatically on Vercel
-and is off everywhere else.
-
-The API limits each visitor to 5 attempts per 10 minutes, but every server
-instance counts separately. Add the shared limit in Vercel: Firewall > Rules >
-new rule, path equals `/api/contact` and method equals `POST`, action
-**Rate Limit**, 10 requests per 600 seconds by IP, then publish.
-
-Environment files are ignored by Git. Do not commit credentials.
+Environment files are ignored by Git. Do not commit credentials. Production
+needs the same three variables in Vercel (see [Deployment](#deployment)).
 
 ## Commands
 
@@ -67,6 +57,69 @@ npm run format:check  # Verify formatting
 
 Only `/` is linked and indexed. The other four layouts are kept for reference and are reachable only by typing their URL. Every page is available in Portuguese (default), English (`/en`), Spanish (`/es`) and Japanese (`/ja`).
 
+## Editing the content
+
+| What                                                       | Where                                                          |
+| ---------------------------------------------------------- | -------------------------------------------------------------- |
+| Texts (every visible sentence)                             | `src/i18n/dictionaries/` (`pt-BR`, `en`, `es`, `ja`: edit all) |
+| Jobs, company links, projects, skills, tools, social links | `src/content/profile.ts`                                       |
+| Project covers (1120x700 `.webp`)                          | `public/projects/`                                             |
+
+Lists are matched by position, so a new job or project goes in `profile.ts` and
+in the four dictionaries in the same order.
+
+## Deployment
+
+The site runs on Vercel (project `felipe-websitex`). Every push to `master`
+deploys to production.
+
+### Domain
+
+- `felipedeamonteiro.com` was bought on Vercel, which also hosts its DNS and
+  issues the HTTPS certificate. Manage and renew it in the Vercel dashboard,
+  under **Domains**.
+- The main address is `https://www.felipedeamonteiro.com`. The version without
+  `www` redirects to it (308).
+- `https://felipe-websitex.vercel.app` still serves the same site.
+
+### Environment variables in production
+
+In **Settings > Environment Variables**, set `USER_MAIL`, `MAIL_PASSWORD` and
+`DESTINATION_MAIL` for Production. Changes only apply to new deployments, so
+redeploy afterwards.
+
+### Spam and abuse protection
+
+Already in the code, active on every deployment:
+
+- Vercel BotID (free Basic level) rejects automated submissions. It is off
+  outside Vercel.
+- 5 attempts per visitor every 10 minutes and 30 emails per hour in total,
+  counted separately by each server instance.
+- Same-origin check, hidden trap field, 32 KB body limit and security headers.
+
+Configured by hand in Vercel, because it is shared by all instances:
+**Firewall > Rules > new rule**, path equals `/api/contact` and method equals
+`POST`, action **Rate Limit**, 10 requests per 600 seconds by IP, then publish.
+
+### Checking the contact form
+
+Test the live form by hand in a normal browser: `curl` and automated browsers
+get a 403 from BotID. Status codes returned by `/api/contact`:
+
+| Code | Meaning                                                                    |
+| ---- | -------------------------------------------------------------------------- |
+| 200  | Gmail accepted the message                                                 |
+| 400  | Invalid fields, or the trap field was filled in                            |
+| 403  | Request from another site, or BotID considered it a bot                    |
+| 413  | Body too large                                                             |
+| 429  | Too many attempts                                                          |
+| 502  | Gmail refused the login or the message: check the app password             |
+| 503  | Email variables missing: set them in Vercel (or `.env.local`) and redeploy |
+
+If the form shows an error and no request reaches the API, the visitor's
+browser (usually an ad blocker) blocked the BotID script.
+
 ## Stack
 
 - Next.js 16 (Pages Router)
@@ -76,5 +129,5 @@ Only `/` is linked and indexed. The other four layouts are kept for reference an
 - Motion for scroll-driven parallax and reveals
 - Next.js built-in i18n: pt-BR, en, es, ja
 - Zod validation shared by the contact form and API
-- Nodemailer for contact delivery
+- Nodemailer for contact delivery and Vercel BotID against bots
 - ESLint 9 and Prettier with Tailwind class sorting

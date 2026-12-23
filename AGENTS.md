@@ -23,7 +23,7 @@ for the contact form. Owner writes in Portuguese; the site is in 4 languages.
 - Tailwind CSS v4, CSS-first config in `src/styles/globals.css` (no tailwind.config)
 - `motion` (`motion/react`) for scroll/parallax and reveal animations
 - three.js + `@react-three/fiber` v9 + `@react-three/drei` v10 + `@react-three/postprocessing`, `maath`
-- react-hook-form + zod (v4) for the contact form; Nodemailer in `/api/contact`
+- react-hook-form + zod (v4) for the contact form; Nodemailer and `botid` in `/api/contact`
 - react-icons; `clsx` (no tailwind-merge, so conflicting classes need `!` overrides)
 - ESLint 9 (`eslint-config-next`), Prettier + `prettier-plugin-tailwindcss`
 - Node >= 24 (`.nvmrc`), dev server on **port 3003**
@@ -93,14 +93,15 @@ src/
     cyber/          /cyber sections (CyberSections.tsx), motion variants, tilt hook, SectionWrapper
       canvas/       three.js canvases, all client-only via next/dynamic (index.ts)
     parallax/       ParallaxScene (sticky 250vh scene), cityShapes (SVG skyline/towers/stars), ParallaxChapters
-    shared/         ContactForm, LanguageSwitcher, MiniHeader, ModelCredits, SectionHeading, ShootingStars
+    shared/         CompanyLinks, ContactForm, HoneypotField, LanguageSwitcher, MiniHeader, ModelCredits, SectionHeading, ShootingStars
     AboutMe, Card3D, ContactMe, Experience, Footer, IntroContainer, Navbar, Sidebar, Input, TextArea,
     Buttons/*, BulbSwitch  -> the original page (/original); Buttons + BulbSwitch are reused everywhere
-  content/profile.ts   locale-independent data: profile, experiences, projects, skills, tools, getStats()
+  instrumentation-client.ts  BotID setup (routes it protects)
+  content/profile.ts   locale-independent data: profile, experiences, projects, earlierProjects, skills, tools, getStats()
   i18n/                config.ts, useT.ts, contactSchema.ts, dictionaries/{pt-BR,en,es,ja}.ts
   schemas/contact.ts   server-side zod schema (Portuguese messages) used by /api/contact
   styles/globals.css   all global CSS: original theme + neon-glass design system
-  utils/               intersectionMethod.ts (useInView, toggles), useOnceInView.ts (latches true), navigation.ts (original navbar links)
+  utils/               intersectionMethod.ts (useInView, toggles), useOnceInView.ts (latches true), navigation.ts (original navbar links), rateLimit.ts (contact API)
   hooks/useDeviceScreenSize.tsx  legacy, currently unused
 public/
   models/desktop_pc.glb, planet.glb, LICENSES.txt   (CC BY 4.0, meshopt + webp compressed)
@@ -255,6 +256,43 @@ styles are untouched.
 - The city art is generated SVG (`cityShapes.tsx`, seeded `mulberry32`), so
   it is deterministic between server and client renders.
 
+## Production
+
+- Live at `https://www.felipedeamonteiro.com` (canonical host). The apex domain
+  308-redirects to `www`; `felipe-websitex.vercel.app` still serves the site.
+- Vercel project `felipe-websitex`; each push to `master` deploys. Domain bought
+  on Vercel, DNS on Vercel nameservers.
+- Dashboard-only settings: `USER_MAIL`, `MAIL_PASSWORD`, `DESTINATION_MAIL`, and
+  the Firewall rate-limit rule for `POST /api/contact`. Steps are in README.md >
+  Deployment. The CLI on the owner's machine is not logged in or linked.
+- The code has no hard-coded site URL. There are no canonical, hreflang or Open
+  Graph tags yet; if added, use the `www` host.
+
+## Contact API and security
+
+- Checks in `src/pages/api/contact.ts`, in order: POST only (405), same origin
+  (403), 5 attempts per IP per 10 min (429), zod (400), `website` honeypot
+  (400), Vercel BotID (403), mail variables present (503), 30 emails per hour in
+  total (429), SMTP with timeouts (502). Bodies over 32kb get a 413.
+- Limits are in memory per instance (`src/utils/rateLimit.ts`); the Firewall
+  rule is the shared limit. Both forms must render `HoneypotField` and handle
+  429 with `t.contact.tooMany`.
+- **503** = mail variables missing. **502** = Gmail refused the login or send:
+  `MAIL_PASSWORD` must be a 16-letter Google app password (the normal account
+  password is rejected with 535).
+- BotID runs only on Vercel (`BOTID_ENABLED`, inlined by `next.config.mjs`).
+  `src/instrumentation-client.ts` lists the protected routes and the handler
+  calls `checkBotId()`: keep both in sync or every visitor is treated as a bot.
+  The server check fails open, but if a browser can't load the BotID script the
+  request is never sent and the form shows its error.
+- Testing: locally, curl needs an `Origin` header matching the host. In
+  production curl and headless Chrome get 403 "Envio não permitido." (BotID);
+  "Origem não permitida." is the same-origin check. Test it by hand in a browser.
+- Security headers live in `next.config.mjs` (`nosniff` in production only: it
+  blocks a `next dev` script). The CSP has no `script-src`: it would have to
+  allow the inline theme script, the WASM model decoder and BotID, which can
+  only be tested on a Vercel deployment.
+
 ## Accessibility and quality floor
 
 - One `h1` per page; sections use `aria-labelledby` with their heading id.
@@ -290,26 +328,6 @@ styles are untouched.
 - `clsx` doesn't merge Tailwind conflicts: use `!` (e.g. `bg-[...]!`) to override.
 - `next dev` writes the managed block at the bottom of this file. Leave it.
 - Keep `.env.local` out of git (Gmail app password for Nodemailer).
-- `/api/contact` protection, in order: same-origin check (403), 5 attempts per IP
-  per 10 min (429), zod, `website` honeypot (400), Vercel BotID
-  (403), 30 emails per hour in total
-  (429), SMTP timeouts, 32kb body cap. Limits are in memory per instance
-  (`src/utils/rateLimit.ts`); the shared limit is a Vercel Firewall rule (see
-  README). To test with curl, send an `Origin` header matching the host. Both
-  forms must render `HoneypotField` and handle 429 with `t.contact.tooMany`.
-- BotID (`botid`) runs only on Vercel (`BOTID_ENABLED`, inlined by
-  `next.config.mjs`): `src/instrumentation-client.ts` lists the protected routes
-  and the handler calls `checkBotId()`; keep both in sync or every visitor is
-  treated as a bot. The server check fails open, but if a visitor's browser can't load the
-  BotID script the request is never sent and the form shows its error. curl against production always gets 403:
-  test the live form in a browser.
-- Security headers live in `next.config.mjs`. The CSP has no `script-src`: it
-  would have to allow the inline theme script, the WASM model decoder and
-  BotID, which can only be tested on a Vercel deployment.
-- Contact API status codes: **503** = `USER_MAIL` / `MAIL_PASSWORD` /
-  `DESTINATION_MAIL` missing (set them in Vercel too, then redeploy);
-  **502** = Gmail refused the login or send. `MAIL_PASSWORD` must be a 16-letter
-  Google app password; the normal account password is rejected (535).
 - Don't commit unless the owner asks.
 
 ## Change log (high level)
@@ -323,9 +341,8 @@ styles are untouched.
 - `/` became the main page combining glass + 3D workstation + neon city +
   3D globe; old layouts moved to URL-only, noindex routes; design switcher removed.
 - Next 16.4.4 -> 16.4.6 (security: GHSA-mfr8-8qww-v76h, GHSA-vc7v-qv4w-wrv8);
-  production deps audit clean. Remaining advisories are dev-only lint tooling
-  via `picomatch` <=4.0.7 (no fixed release yet). Fixed the language-menu
-  hydration mismatch on hash URLs.
+  fixed the language-menu hydration mismatch on hash URLs. `npm audit` reported 0
+  vulnerabilities on 2026-12-22.
 - Parallax: neon signs no longer cropped at any viewport size; subtitle and
   kicker readable over the moon.
 - Projects: old hiring challenges replaced by 6 featured projects; the
@@ -334,6 +351,7 @@ styles are untouched.
 - Contact API hardened against spam and floods; security headers and Vercel BotID added.
 - Navbar neon border animation runs on hover again; company website links in the
   timelines; education reduced to the Mechanical Engineering degree.
+- Domain `felipedeamonteiro.com` bought and live on Vercel.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
