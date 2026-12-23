@@ -7,7 +7,7 @@ import SectionHeading from '../shared/SectionHeading';
 
 function TerminalCard() {
   const t = useT();
-  const stack = skills.slice(2, 6).map((skill) => `'${skill.name}'`);
+  const stack = skills.slice(0, 9).map((skill) => `'${skill.name}'`);
 
   return (
     <div className="glass hud-corners overflow-hidden rounded-2xl">

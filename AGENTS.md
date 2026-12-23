@@ -65,7 +65,7 @@ Every route also exists under `/en`, `/es`, `/ja` (see i18n).
 `src/pages/index.tsx`, top to bottom:
 
 1. `GlassHero` — name in chrome/gradient, photo in a rotating conic ring, HUD skills panel, stats bar
-2. `AboutSection` — bio, `whoami.ts` terminal card, Unicamp education cards
+2. `AboutSection` — bio, `whoami.ts` terminal card, Unicamp education card
 3. `ServicesSection` — 4 glass service cards
 4. `WorkstationSection` (`src/components/home/`) — 3D desktop PC on an always-dark stage + the tools grid (replaces the separate Tools section on `/`)
 5. `ParallaxScene` (`headingLevel="h2" blend id="city"`) wrapped in `<div className="glass-theme dark">` — the neon city is a night scene in both themes and bridges into the career timeline
@@ -125,6 +125,11 @@ public/
   (`/original`, glass, cyber) honour both.
 - `profile.linkedin` and `profile.github` are the social links: contact section,
   glass footer and `SideRail` (`/` and `/glass`).
+- `experiences[i].links` = websites of the company or its clients, rendered as
+  chips by `shared/CompanyLinks` in all three timelines.
+- The `whoami.ts` card (`AboutSection` > `TerminalCard`) has no text of its own:
+  role = `hero.kicker`, based = `contact.locationValue`, comment = `about.cta`,
+  stack = `skills.slice(2, 6)` from `profile.ts`.
 - `getStats()` derives the hero stats (years since `profile.devCareerStart`,
   distinct `work` companies, project and tool counts). Never hard-code stats.
 - **Real data only**: no invented numbers, testimonials or clients.
@@ -199,7 +204,9 @@ styles are untouched.
   (`font-body`), Roboto Slab (`font-sans`, original page), JetBrains Mono
   (`font-mono`), Noto Sans JP (fallback in all stacks, `preload:false`).
 - Kept signature elements: shooting stars (`.shooting-stars` /
-  `ShootingStars`), neon trace buttons (`NeonButtonReal`, `ButtonNeon3`),
+  `ShootingStars`), neon trace buttons (`NeonButtonReal`, `ButtonNeon3`;
+  `NeonButtonReal` runs three border laps and fades on every hover/focus, like
+  DojoFind's `NeonButton`),
   bulb switch, flip cards, timeline that lights up in view.
 - **Tailwind class style**: the owner's tooling prefers the v4 canonical forms
   (`bg-(--g-bg)` over `bg-[var(--g-bg)]`, `max-w-337.5` over `max-w-[1350px]`).
@@ -325,6 +332,8 @@ styles are untouched.
   challenges moved to a compact "earlier work" list.
 - LinkedIn link added next to GitHub.
 - Contact API hardened against spam and floods; security headers and Vercel BotID added.
+- Navbar neon border animation runs on hover again; company website links in the
+  timelines; education reduced to the Mechanical Engineering degree.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

@@ -69,16 +69,6 @@ const en = {
         detail: 'UNICAMP',
         status: 'Completed in 2014',
       },
-      {
-        course: "Master's in Computer Science",
-        detail: 'Artificial Intelligence and Robotics · UNICAMP',
-        status: 'Discontinued in 2019',
-      },
-      {
-        course: "Bachelor's in Electrical Engineering",
-        detail: 'Software development and AI · UNICAMP',
-        status: 'In progress since 2021',
-      },
     ],
     unicampAlt: 'Unicamp logo',
   },
@@ -174,6 +164,7 @@ const en = {
       },
     ],
     academic: 'Academic',
+    links: 'Company and project websites',
     current: 'Current',
   },
   projects: {

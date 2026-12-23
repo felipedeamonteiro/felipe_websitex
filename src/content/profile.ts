@@ -59,6 +59,8 @@ export interface ExperienceData {
   logoInset?: boolean;
   /** Background of the circular frame (defaults to white). */
   logoBg?: string;
+  /** Websites of the company or of the clients served, shown under the text. */
+  links?: { label: string; href: string }[];
 }
 
 /** Same order as dictionary.experience.items. */
@@ -70,17 +72,57 @@ export const experiences: ExperienceData[] = [
   { company: 'Siemens Industry Software', kind: 'work', logo: SiemensImg },
   { company: 'Nubank', kind: 'work', logo: NubankImg },
   { company: 'Aprendiz Digital', kind: 'work', logo: AprendizImg },
-  { company: 'Letrus', kind: 'work', logo: LetrusImg },
-  { company: 'Object Edge', kind: 'work', logo: ObjectEdgeLogo },
+  {
+    company: 'Letrus',
+    kind: 'work',
+    logo: LetrusImg,
+    links: [{ label: 'Letrus', href: 'https://www.letrus.com/' }],
+  },
+  {
+    company: 'Object Edge',
+    kind: 'work',
+    logo: ObjectEdgeLogo,
+    links: [
+      { label: 'BeachBody', href: 'https://www.bodi.com/' },
+      { label: 'Nuts', href: 'https://nuts.com/' },
+      { label: 'Peça aí', href: 'https://peca.ai/' },
+      { label: 'Founders Network', href: 'https://foundersnetwork.com/' },
+    ],
+  },
   {
     company: 'EBM Group',
     kind: 'work',
     logo: EBMGroupLogo,
     logoInset: true,
     logoBg: '#010101',
+    links: [
+      {
+        label: 'SDAMed',
+        href: 'https://play.google.com/store/apps/details?id=sdamed.app',
+      },
+    ],
   },
-  { company: 'BairesDev', kind: 'work', logo: BairesDevLogo, logoInset: true },
-  { company: 'DojoFind', kind: 'work', logo: DojoFindLogo, logoInset: true },
+  {
+    company: 'BairesDev',
+    kind: 'work',
+    logo: BairesDevLogo,
+    logoInset: true,
+    links: [
+      { label: 'eBay', href: 'https://www.ebay.com/' },
+      {
+        label: 'Momeaze',
+        href: 'https://play.google.com/store/apps/details?id=com.momeaze.momeazeapp&hl=pt_BR',
+      },
+      { label: 'Zero Hash', href: 'https://zerohash.com/br' },
+    ],
+  },
+  {
+    company: 'DojoFind',
+    kind: 'work',
+    logo: DojoFindLogo,
+    logoInset: true,
+    links: [{ label: 'DojoFind', href: 'https://www.dojofind.com.br/' }],
+  },
 ];
 
 /** Index of the role that is still ongoing (shown with a "current" badge). */
@@ -170,7 +212,7 @@ export const skills: SkillData[] = [
   { name: 'Next.js', level: 90 },
   { name: 'React-Native', level: 90 },
   { name: 'AI', level: 90 },
-  { name: 'JavaScript', level: 95 },
+  { name: 'Typescript', level: 95 },
   { name: 'Python', level: 75 },
 ];
 
@@ -236,7 +278,7 @@ export function getStats(now: Date = new Date()) {
   return {
     devYears,
     companies,
-    projects: projects.length,
-    technologies: tools.length,
+    projects: '15+',
+    technologies: '11+',
   };
 }

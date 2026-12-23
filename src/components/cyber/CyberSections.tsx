@@ -9,6 +9,7 @@ import {
 } from 'react-icons/fi';
 import { experiences, profile, projects, tools } from '../../content/profile';
 import useT from '../../i18n/useT';
+import CompanyLinks from '../shared/CompanyLinks';
 import ContactForm from '../shared/ContactForm';
 import ModelCredits from '../shared/ModelCredits';
 import { ComputersCanvas, EarthCanvas, TechBallsCanvas } from './canvas';
@@ -235,6 +236,7 @@ export function CyberExperience() {
                 <p className="font-body mt-3 text-[15px] leading-relaxed text-[var(--g-muted)]">
                   {text.description}
                 </p>
+                <CompanyLinks links={data.links} />
               </article>
             </motion.li>
           );

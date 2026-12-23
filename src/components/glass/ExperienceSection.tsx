@@ -9,6 +9,7 @@ import {
 import type { Dictionary } from '../../i18n/dictionaries/pt-BR';
 import useT from '../../i18n/useT';
 import useInView from '../../utils/intersectionMethod';
+import CompanyLinks from '../shared/CompanyLinks';
 import SectionHeading from '../shared/SectionHeading';
 
 interface EntryProps {
@@ -88,6 +89,10 @@ function TimelineEntry({ data, text, side, isCurrent }: EntryProps) {
         <p className="font-body mt-3 text-sm leading-relaxed text-pretty text-[var(--g-muted)] sm:text-base">
           {text.description}
         </p>
+        <CompanyLinks
+          links={data.links}
+          className={side === 'left' ? 'md:justify-end' : undefined}
+        />
       </article>
     </li>
   );

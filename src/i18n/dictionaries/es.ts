@@ -70,16 +70,6 @@ const es = {
         detail: 'UNICAMP',
         status: 'Concluido en 2014',
       },
-      {
-        course: 'Maestría en Ciencias de la Computación',
-        detail: 'Inteligencia Artificial y Robótica · UNICAMP',
-        status: 'Interrumpido en 2019',
-      },
-      {
-        course: 'Grado en Ingeniería Eléctrica',
-        detail: 'Desarrollo de software e IA · UNICAMP',
-        status: 'En curso desde 2021',
-      },
     ],
     unicampAlt: 'Logo de la Unicamp',
   },
@@ -175,6 +165,7 @@ const es = {
       },
     ],
     academic: 'Académico',
+    links: 'Sitios web de la empresa y de los proyectos',
     current: 'Actual',
   },
   projects: {

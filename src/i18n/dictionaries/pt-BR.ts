@@ -72,16 +72,6 @@ const ptBR = {
         detail: 'UNICAMP',
         status: 'Concluído em 2014',
       },
-      {
-        course: 'Mestrado em Ciência da Computação',
-        detail: 'Inteligência Artificial e Robótica · UNICAMP',
-        status: 'Interrompido em 2019',
-      },
-      {
-        course: 'Graduação em Engenharia Elétrica',
-        detail: 'Desenvolvimento de software e IA · UNICAMP',
-        status: 'Em curso desde 2021',
-      },
     ],
     unicampAlt: 'Logo da Unicamp',
   },
@@ -177,6 +167,7 @@ const ptBR = {
       },
     ],
     academic: 'Acadêmico',
+    links: 'Sites da empresa e dos projetos',
     current: 'Atual',
   },
   projects: {

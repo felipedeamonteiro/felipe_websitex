@@ -119,46 +119,72 @@ a {
   outline: none;
 }
 
-.neon-link > span {
+/* Light that runs around the border: three laps, then fades. It is mounted by
+   NeonButtonReal on hover/focus, so each hover starts it again. */
+.neon-trace {
+  --trace-color: var(--neon-color);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: neon-trace-fade 3.75s linear forwards;
+}
+
+/* The hovered button is filled with its own colour: use white to stand out. */
+.neon-link:hover > .neon-trace,
+.neon-link:focus-visible > .neon-trace {
+  --trace-color: #fff;
+}
+
+.neon-trace > span {
   position: absolute;
   display: block;
   pointer-events: none;
 }
 
-.neon-link > span:nth-child(1) {
+.neon-trace > span:nth-child(1) {
   top: 0;
   left: -100%;
   width: 100%;
-  height: 3px;
-  background: linear-gradient(90deg, transparent, var(--neon-color));
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--trace-color));
   animation: neon-top 1s linear 0s 3;
 }
 
-.neon-link > span:nth-child(2) {
+.neon-trace > span:nth-child(2) {
   top: -100%;
   right: 0;
   width: 2px;
   height: 100%;
-  background: linear-gradient(180deg, transparent, var(--neon-color));
+  background: linear-gradient(180deg, transparent, var(--trace-color));
   animation: neon-right 1s linear 0.25s 3;
 }
 
-.neon-link > span:nth-child(3) {
+.neon-trace > span:nth-child(3) {
   right: -100%;
   bottom: 0;
   width: 100%;
   height: 2px;
-  background: linear-gradient(270deg, transparent, var(--neon-color));
-  animation: neon-bottom 1s linear 0.56s 3;
+  background: linear-gradient(270deg, transparent, var(--trace-color));
+  animation: neon-bottom 1s linear 0.5s 3;
 }
 
-.neon-link > span:nth-child(4) {
+.neon-trace > span:nth-child(4) {
   bottom: -100%;
   left: 0;
   width: 2px;
   height: 100%;
-  background: linear-gradient(360deg, transparent, var(--neon-color));
+  background: linear-gradient(360deg, transparent, var(--trace-color));
   animation: neon-left 1s linear 0.75s 3;
+}
+
+@keyframes neon-trace-fade {
+  0%,
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
 }
 
 @keyframes neon-top {

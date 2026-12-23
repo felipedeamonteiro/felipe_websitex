@@ -69,16 +69,6 @@ const ja = {
         detail: 'UNICAMP',
         status: '2014年 卒業',
       },
-      {
-        course: 'コンピュータサイエンス 修士課程',
-        detail: '人工知能・ロボティクス · UNICAMP',
-        status: '2019年 中退',
-      },
-      {
-        course: '電気工学 学士課程',
-        detail: 'ソフトウェア開発・AI · UNICAMP',
-        status: '2021年から在学中',
-      },
     ],
     unicampAlt: 'Unicamp のロゴ',
   },
@@ -173,6 +163,7 @@ const ja = {
       },
     ],
     academic: '学術',
+    links: '企業・プロジェクトのウェブサイト',
     current: '現在',
   },
   projects: {

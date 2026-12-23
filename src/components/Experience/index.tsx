@@ -3,6 +3,7 @@ import { useRef } from 'react';
 import { experiences, type ExperienceData } from '../../content/profile';
 import type { Dictionary } from '../../i18n/dictionaries/pt-BR';
 import useT from '../../i18n/useT';
+import CompanyLinks from '../shared/CompanyLinks';
 import useInView from '../../utils/intersectionMethod';
 
 /*
@@ -66,6 +67,11 @@ function TimelineEntry({
         <p className="font-body mt-4 text-base leading-7 text-slate-700 dark:text-slate-200">
           {text.description}
         </p>
+        <CompanyLinks
+          links={data.links}
+          variant="classic"
+          className={isEven ? undefined : 'md:justify-end'}
+        />
       </div>
     </li>
   );
